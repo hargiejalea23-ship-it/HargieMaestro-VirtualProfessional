@@ -3,653 +3,881 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hargiemaestro | Virtual Professional</title>
-<meta name="description" content="Hargie Villanueva (Hargiemaestro): virtual professional for lead follow-up, real estate support, claims, legal support, billing and AI automation. Book a call.">
-<meta property="og:title" content="Hargiemaestro | Sales instinct. AI speed. Results that close.">
-<meta property="og:description" content="Lead follow-up, real estate support, claims, legal support, billing and AI automation. Book a call.">
+<title>Hargiemaestro | Virtual Professional for Business Owners</title>
+<meta name="description" content="Hargie Villanueva (Hargiemaestro): virtual professional for business owners. Lead follow-up, real estate support, billing and collections, claims, legal support, AI automation and simple websites.">
+<meta property="og:title" content="Hargiemaestro | Virtual Professional">
+<meta property="og:description" content="Sales instinct. AI speed. Results that close. Book a call with Hargie Villanueva.">
 <meta property="og:image" content="photo.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 29,9 29,23 16,30 3,23 3,9' fill='%234f46e5'/%3E%3Ctext x='16' y='21' font-size='13' font-family='monospace' font-weight='bold' text-anchor='middle' fill='white'%3EHM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f3f4fa;
-    --panel: #ffffff;
-    --ink: #10132a;
-    --ink2: #464b68;
-    --ink3: #7c819e;
-    --line: #dfe2f0;
-    --blue: #3d5afe;
-    --violet: #7c4dff;
-    --cyan: #00b8d9;
-    --gold: #f2a900;
-    --green: #12b76a;
-    --grad: linear-gradient(100deg, var(--blue), var(--violet) 55%, var(--cyan));
-    --glow: 0 0 0 1px rgba(61,90,254,.18), 0 10px 40px -12px rgba(124,77,255,.45);
-    --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-    --head: 'Chakra Petch', sans-serif;
-    --mono: 'JetBrains Mono', monospace;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6;
-    color: var(--ink); background: var(--bg); overflow-x: hidden;
-  }
-  a { color: inherit; }
-  img { display: block; max-width: 100%; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #ffffff;
+  --alt: #f6f7fb;
+  --ink: #0f172a;
+  --ink2: #475569;
+  --ink3: #64748b;
+  --line: #e2e8f0;
+  --accent: #1e3a8a;
+  --accent2: #2563eb;
+  --soft: #eef3ff;
+  --ok: #15803d;  --ok-bg: #e9f7ee;
+  --warn: #a16207; --warn-bg: #fdf6e3;
+  --bad: #b91c1c; --bad-bg: #fdecec;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
+  --head: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --navh: 72px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent2); }
+h1, h2, h3 { font-family: var(--head); line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+h2 { font-size: clamp(28px, 3.4vw, 38px); }
+h3 { font-size: 20px; }
+.wrap { width: min(1140px, 100% - 40px); margin: 0 auto; }
+section { padding: 96px 0; scroll-margin-top: var(--navh); }
+section.alt { background: var(--alt); }
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--accent2); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+.sh { max-width: 680px; margin-bottom: 48px; }
+.sh p { color: var(--ink2); margin-top: 14px; font-size: 18px; }
+:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 8px; z-index: 200; }
+.skip:focus { left: 12px; }
 
-  /* Background grid */
-  body::before {
-    content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(61,90,254,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(61,90,254,.06) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 80%);
-  }
-  #particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* Buttons: min 48px tall for easy tapping */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 12px; font: 600 16px var(--body); text-decoration: none; cursor: pointer; border: 2px solid var(--accent); background: var(--accent); color: #fff; white-space: nowrap; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.btn:hover { background: #172e6e; border-color: #172e6e; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30,58,138,.22); }
+.btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.light { background: #fff; color: var(--accent); border-color: var(--line); }
+.btn.light:hover { border-color: var(--accent); background: var(--soft); box-shadow: none; }
+.btn.sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
 
-  /* XP progress bar (scroll) */
-  .xpbar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 60; background: rgba(61,90,254,.08); }
-  .xpbar span { display: block; height: 100%; width: 0; background: var(--grad); box-shadow: 0 0 12px var(--violet); }
+/* NAV */
+.nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.nav.scrolled { border-color: var(--line); box-shadow: 0 2px 12px rgba(15,23,42,.05); }
+.nav .wrap { height: var(--navh); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 20px var(--head); letter-spacing: -.02em; }
+.logo .mark { width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 15px; letter-spacing: 0; }
+.logo b { color: var(--accent2); font-weight: 800; }
+.navlinks { display: flex; gap: 4px; }
+.navlinks a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: var(--ink2); text-decoration: none; font-weight: 500; font-size: 16px; transition: color .2s, background .2s; }
+.navlinks a:hover { color: var(--ink); background: var(--alt); }
+.navlinks a.active { color: var(--accent); background: var(--soft); }
+.menu-btn { display: none; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer; align-items: center; justify-content: center; }
+.menu-btn svg { width: 24px; height: 24px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+.mobile-menu { display: none; }
 
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(243,244,250,.82); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: .04em; }
-  .logo .hex { width: 32px; height: 32px; display: grid; place-items: center; background: var(--grad); color: #fff; font: 700 12px var(--mono);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-  .logo b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .navlinks { display: flex; gap: 26px; }
-  .navlinks a { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .12em; text-decoration: none; color: var(--ink3); transition: color .2s; }
-  .navlinks a:hover { color: var(--blue); }
+/* HERO */
+.hero { padding: 64px 0 80px; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+.avail { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ok); background: var(--ok-bg); padding: 8px 14px; border-radius: 999px; margin-bottom: 22px; }
+.avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.hero h1 { font-size: clamp(40px, 5.6vw, 64px); font-weight: 800; letter-spacing: -.035em; margin-bottom: 22px; }
+.hero h1 span { color: var(--accent2); }
+.lede { font-size: 19px; color: var(--ink2); max-width: 560px; margin-bottom: 32px; }
+.ctas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 600px; }
+.ctas .btn { padding: 0 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 15px; color: var(--ink3); }
+.meta a { color: var(--ink2); font-weight: 500; }
+.photo { position: relative; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; border-radius: 24px; box-shadow: var(--shadow); background: var(--alt); }
+.photo .tagcard { position: absolute; left: -24px; bottom: 28px; background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.tagcard strong { display: block; font: 700 17px var(--head); }
+.tagcard span { font-size: 14px; color: var(--ink3); }
 
-  /* BUTTONS */
-  .btn {
-    --c: var(--ink); position: relative; display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; font: 600 14px var(--head); letter-spacing: .08em; text-transform: uppercase;
-    text-decoration: none; cursor: pointer; border: 0; clip-path: var(--cut);
-    transition: transform .15s, filter .2s, box-shadow .2s;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(0) scale(.98); }
-  .btn-primary { color: #fff; background: var(--grad); background-size: 200% 100%; animation: shift 6s linear infinite; }
-  .btn-primary:hover { filter: brightness(1.08) saturate(1.1); }
-  .btn-ghost { color: var(--ink); background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--line); }
-  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--blue); color: var(--blue); }
-  .btn kbd { font: 700 11px var(--mono); padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,.22); }
-  .btn-ghost kbd { background: var(--bg); color: var(--ink3); }
-  .btn.sm { padding: 10px 16px; font-size: 12px; }
-  @keyframes shift { to { background-position: 200% 0; } }
+/* STATS */
+.stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { padding: 30px 20px; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { display: block; font: 800 34px var(--head); color: var(--accent); letter-spacing: -.02em; }
+.stat span { font-size: 15px; color: var(--ink2); }
+.brands { padding: 30px 0 0; text-align: center; font-size: 15px; color: var(--ink3); }
+.brands p { margin-bottom: 10px; }
+.brands ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; font: 700 17px var(--head); color: #94a3b8; }
 
-  /* HERO / CHARACTER SELECT */
-  .hero { padding: 64px 0 72px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .tag {
-    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px;
-    font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--blue);
-  }
-  .tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(18,183,106,.18); animation: pulse 2s infinite; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(18,183,106,0); } }
-  h1 { font-family: var(--head); font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -.01em; margin-bottom: 22px; }
-  h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { font-size: 18px; color: var(--ink2); max-width: 520px; margin-bottom: 32px; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .quick { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font: 500 13px var(--mono); color: var(--ink3); }
-  .quick a { text-decoration: none; }
-  .quick a:hover { color: var(--blue); }
+/* SERVICES */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.svc { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.svc:hover { border-color: #c7d4f5; box-shadow: var(--shadow); transform: translateY(-2px); }
+.svc .ico { width: 48px; height: 48px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; margin-bottom: 18px; }
+.svc .ico svg { width: 24px; height: 24px; stroke: var(--accent2); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.svc h3 { margin-bottom: 8px; }
+.svc p { color: var(--ink2); font-size: 16px; margin-bottom: 14px; }
+.svc ul { list-style: none; display: grid; gap: 8px; }
+.svc li { position: relative; padding-left: 26px; font-size: 15.5px; color: var(--ink2); }
+.svc li::before { content: ''; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ok-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.2 2.2 4.8-4.8' fill='none' stroke='%2315803d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+.svc.feat { background: var(--accent); border-color: var(--accent); color: #fff; }
+.svc.feat h3, .svc.feat p, .svc.feat li { color: #fff; }
+.svc.feat p, .svc.feat li { color: #dbe4ff; }
+.svc.feat .ico { background: rgba(255,255,255,.12); }
+.svc.feat .ico svg { stroke: #fff; }
+.svc .pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; margin-bottom: 14px; }
+.svc .pill.new { background: var(--soft); color: var(--accent2); }
+.note { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--soft); border-radius: var(--radius); padding: 22px 28px; font-size: 17px; }
+.note strong { font-family: var(--head); }
 
-  .card-char {
-    position: relative; background: var(--panel); clip-path: var(--cut); padding: 14px;
-    box-shadow: var(--glow); transform-style: preserve-3d; transition: transform .2s ease-out;
-  }
-  .card-char::before { content: ''; position: absolute; inset: 0; padding: 2px; background: var(--grad); clip-path: var(--cut);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-  .portrait { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; clip-path: var(--cut); background: #e6e8f2; }
-  .portrait img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 74%; will-change: transform; }
-  .portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(16,19,42,.78)); }
-  .scan { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(124,77,255,.22), transparent); height: 30%; animation: scan 4s ease-in-out infinite; }
-  @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(360%); } }
-  .plate { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 3; color: #fff; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-  .plate .nm { font: 700 24px var(--head); line-height: 1.1; }
-  .plate .cl { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
-  .lvl { text-align: center; font-family: var(--head); line-height: 1; }
-  .lvl small { display: block; font: 500 10px var(--mono); letter-spacing: .14em; opacity: .8; }
-  .lvl b { font-size: 34px; }
-  .badge-on { position: absolute; top: 14px; left: 14px; z-index: 3; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase;
-    color: #fff; background: rgba(16,19,42,.6); backdrop-filter: blur(6px); padding: 6px 10px; display: flex; gap: 8px; align-items: center; }
-  .badge-on i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
-  .xp { margin: 14px 4px 4px; }
-  .xp-top { display: flex; justify-content: space-between; font: 500 11px var(--mono); color: var(--ink3); letter-spacing: .08em; margin-bottom: 6px; }
-  .bar { height: 8px; background: var(--bg); position: relative; overflow: hidden; }
-  .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--grad); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 14px 4px 4px; }
-  .stat .k { font: 500 11px var(--mono); color: var(--ink3); letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .stat .k b { color: var(--ink); font-weight: 700; }
-  .stat .bar { height: 5px; }
+/* WORK SAMPLES */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tab { min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 15.5px var(--body); color: var(--ink2); cursor: pointer; transition: all .2s; }
+.tab:hover { border-color: #c7d4f5; color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
+.panel[hidden] { display: none; }
+.panel .why h3 { font-size: 24px; margin-bottom: 12px; }
+.panel .why p { color: var(--ink2); margin-bottom: 18px; }
+.panel .why ul { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; }
+.panel .why li { padding-left: 26px; position: relative; color: var(--ink2); font-size: 16px; }
+.panel .why li::before { content: '→'; position: absolute; left: 0; color: var(--accent2); font-weight: 700; }
+.disclaimer { font-size: 13.5px; color: var(--ink3); display: inline-flex; gap: 6px; align-items: center; background: var(--alt); padding: 6px 12px; border-radius: 8px; }
+.doc { border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 15px; overflow: hidden; }
+.doc-pad { padding: 28px; }
+.muted { color: var(--ink3); }
+.chip { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.chip.bad { color: var(--bad); background: var(--bad-bg); }
+.chip.info { color: var(--accent2); background: var(--soft); }
 
-  /* SECTION HEADERS */
-  section { padding: 84px 0; }
-  .sh { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
-  .sh .idx { font: 500 12px var(--mono); color: var(--blue); letter-spacing: .14em; margin-bottom: 8px; }
-  h2 { font: 700 clamp(30px, 4vw, 44px)/1.08 var(--head); }
-  .sh p { color: var(--ink2); max-width: 420px; }
+/* invoice */
+.inv-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.inv-top h4 { font: 800 26px var(--head); letter-spacing: .02em; color: var(--accent); }
+.inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; font-size: 14.5px; }
+.inv-parties small { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink3); padding: 10px 8px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.totals { margin-left: auto; width: min(280px, 100%); margin-top: 14px; font-size: 15px; }
+.totals div { display: flex; justify-content: space-between; padding: 6px 8px; }
+.totals .due { background: var(--soft); border-radius: 10px; font-weight: 700; color: var(--accent); font-size: 17px; padding: 12px; margin-top: 6px; }
+.inv-foot { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-  /* TIP / QUOTES */
-  .tip { padding: 30px 0; }
-  .tip-box {
-    display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
-    background: var(--panel); clip-path: var(--cut); padding: 26px 30px; box-shadow: var(--glow);
-  }
-  .tip-label { font: 700 11px var(--mono); letter-spacing: .14em; color: #fff; background: var(--ink); padding: 6px 10px; white-space: nowrap; }
-  .tip q { font: 600 clamp(18px, 2.2vw, 24px)/1.35 var(--head); quotes: '\201C' '\201D'; }
-  .tip cite { display: block; margin-top: 8px; font: 500 12px var(--mono); color: var(--ink3); font-style: normal; letter-spacing: .06em; }
-  .loader { grid-column: 1 / -1; height: 3px; background: var(--bg); overflow: hidden; }
-  .loader i { display: block; height: 100%; width: 0; background: var(--grad); transition: width 2.2s ease; }
-  .in .loader i { width: 100%; }
+/* collections */
+.col-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; padding: 22px 24px; border-bottom: 1px solid var(--line); background: var(--alt); }
+.col-head h4 { font: 700 18px var(--head); }
+.progress { width: 100%; height: 10px; border-radius: 99px; background: #e5eaf3; overflow: hidden; margin-top: 10px; }
+.progress i { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 99px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table { min-width: 560px; }
+.table-scroll td, .table-scroll th { padding-left: 16px; padding-right: 16px; }
 
-  /* ABILITIES */
-  .abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .ab {
-    position: relative; background: var(--panel); padding: 26px 24px 24px; clip-path: var(--cut);
-    box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s;
-  }
-  .ab:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 2px var(--blue), 0 16px 40px -18px rgba(61,90,254,.6); }
-  .ab .key {
-    position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; display: grid; place-items: center;
-    font: 700 14px var(--mono); color: var(--ink3); background: var(--bg); box-shadow: inset 0 -3px 0 var(--line); transition: all .2s;
-  }
-  .ab:hover .key { color: #fff; background: var(--grad); box-shadow: 0 0 18px rgba(124,77,255,.6); }
-  .ab .ico { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 18px; color: var(--blue); background: rgba(61,90,254,.08);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-  .ab .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .ab h3 { font: 700 20px var(--head); margin-bottom: 8px; }
-  .ab p { font-size: 14.5px; color: var(--ink2); margin-bottom: 14px; }
-  .ab ul { list-style: none; display: grid; gap: 5px; }
-  .ab li { font-size: 13.5px; color: var(--ink2); padding-left: 16px; position: relative; }
-  .ab li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--violet); transform: rotate(45deg); }
-  .ab .type { margin-top: 16px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
-  .ab.feat { grid-column: span 2; background: linear-gradient(135deg, #fff 40%, #eef0ff); }
-  .ab.feat .type { color: var(--violet); }
-  .ab-cta { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; color: var(--ink2); font-size: 15px; }
+/* email */
+.mail-head { padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--alt); font-size: 14.5px; display: grid; gap: 4px; }
+.mail-head b { color: var(--ink); font-weight: 600; }
+.mail-body { padding: 24px; font-size: 15.5px; color: var(--ink2); display: grid; gap: 12px; }
+.mail-body .paybtn { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; width: max-content; }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 24px 24px; border-top: 1px solid var(--line); }
+.flow div { background: var(--alt); border-radius: 10px; padding: 12px; font-size: 13.5px; color: var(--ink2); }
+.flow b { display: block; color: var(--ink); font-size: 14px; }
 
-  /* QUEST LOG */
-  .quests { position: relative; display: grid; gap: 14px; }
-  .quests::before { content: ''; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
-  .q { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 20px; }
-  .q .node { width: 44px; height: 44px; display: grid; place-items: center; background: var(--panel); box-shadow: inset 0 0 0 2px var(--line);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font: 700 12px var(--mono); color: var(--ink3); transition: all .5s; z-index: 1; }
-  .q.in .node { background: var(--grad); color: #fff; box-shadow: none; }
-  .q-body { background: var(--panel); clip-path: var(--cut); padding: 20px 24px; box-shadow: inset 0 0 0 1px var(--line); }
-  .q-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
-  .q h3 { font: 700 19px var(--head); }
-  .q .when { font: 500 12px var(--mono); color: var(--ink3); letter-spacing: .06em; }
-  .q .org { font-size: 14px; color: var(--blue); font-weight: 600; margin: 2px 0 10px; }
-  .q ul { list-style: none; display: grid; gap: 4px; }
-  .q li { font-size: 14px; color: var(--ink2); padding-left: 16px; position: relative; }
-  .q li::before { content: '>'; position: absolute; left: 0; font: 700 12px var(--mono); color: var(--violet); top: 2px; }
-  .rewards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .rw { font: 600 11px var(--mono); letter-spacing: .04em; padding: 5px 9px; background: rgba(242,169,0,.12); color: #8a6100; }
-  .q.main .q-body { box-shadow: inset 0 0 0 2px var(--blue); }
-  .q .flag { font: 700 10px var(--mono); letter-spacing: .12em; color: #fff; background: var(--blue); padding: 3px 7px; margin-left: 8px; vertical-align: middle; }
+/* pipeline */
+.pipe { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 12px; padding: 18px; background: var(--alt); overflow-x: auto; }
+.pcol h5 { font: 600 13px var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--ink3); margin-bottom: 10px; display: flex; justify-content: space-between; }
+.pcard { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+.pcard b { display: block; color: var(--ink); font-size: 14.5px; }
+.pcard span { color: var(--ink3); font-size: 13px; }
+.pcard .chip { margin-top: 8px; }
+.pipe-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 18px; font-size: 14px; color: var(--ink2); border-top: 1px solid var(--line); }
 
-  /* INVENTORY */
-  .inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-  .item { --r: var(--ink3); background: var(--panel); padding: 18px 16px 16px; clip-path: var(--cut); box-shadow: inset 0 0 0 1px var(--line), inset 0 -3px 0 var(--r); transition: transform .2s; }
-  .item:hover { transform: translateY(-3px) rotate(-.5deg); }
-  .item .rar { font: 700 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--r); }
-  .item h4 { font: 700 17px var(--head); margin: 6px 0 2px; }
-  .item p { font-size: 12.5px; color: var(--ink3); }
-  .leg { --r: var(--gold); background: linear-gradient(160deg, #fff 50%, #fff6df); }
-  .epic { --r: var(--violet); }
-  .rare { --r: var(--blue); }
+/* client summary */
+.brief dl { display: grid; grid-template-columns: 120px 1fr; }
+.brief dt, .brief dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.brief dt { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink3); padding-top: 16px; }
+.brief dd { color: var(--ink); }
+.brief dl > :nth-last-child(-n+2) { border-bottom: 0; }
+.brief .urg { color: var(--bad); font-weight: 600; }
 
-  /* MISSION BRIEF */
-  .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .brief { background: var(--ink); color: #e8eaff; clip-path: var(--cut); padding: 28px; font-family: var(--mono); font-size: 14px; box-shadow: var(--glow); }
-  .brief .bt { display: flex; justify-content: space-between; color: #8f95c9; font-size: 11px; letter-spacing: .12em; margin-bottom: 18px; }
-  .brief dl { display: grid; grid-template-columns: 110px 1fr; gap: 10px 14px; }
-  .brief dt { color: #8f95c9; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; padding-top: 1px; }
-  .brief dd { color: #fff; }
-  .brief .urg { color: #ffd166; }
-  .brief .typed::after { content: '_'; animation: blink 1s steps(1) infinite; color: var(--cyan); }
-  @keyframes blink { 50% { opacity: 0; } }
+/* website */
+.site-mock { background: var(--alt); padding: 18px; }
+.browser { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.browser .bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #fafbfd; }
+.browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #dbe1ea; }
+.browser .bar span { margin-left: 10px; flex: 1; font-size: 12.5px; color: var(--ink3); background: var(--alt); border-radius: 6px; padding: 4px 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.browser .scr { padding: 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: center; }
+.browser .scr .l b { display: block; font: 800 20px var(--head); line-height: 1.2; margin-bottom: 10px; }
+.browser .scr .l b span { color: var(--accent2); }
+.skel { height: 8px; border-radius: 4px; background: #e8edf5; margin-bottom: 7px; }
+.mini-btns { display: flex; gap: 6px; margin-top: 12px; }
+.mini-btns i { height: 22px; flex: 1; border-radius: 6px; background: var(--accent); }
+.browser .scr img { border-radius: 10px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 70%; }
+.feat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px; }
+.feat-list div { font-size: 14px; color: var(--ink2); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 
-  /* FINAL CTA */
-  .final { padding-bottom: 60px; }
-  .lobby { position: relative; background: var(--ink); color: #fff; clip-path: var(--cut); padding: 56px; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; }
-  .lobby::before { content: ''; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(124,77,255,.55), transparent 65%); }
-  .lobby::after { content: ''; position: absolute; width: 420px; height: 420px; left: -160px; bottom: -220px; background: radial-gradient(circle, rgba(0,184,217,.35), transparent 65%); }
-  .lobby > * { position: relative; z-index: 1; }
-  .lobby h2 { margin-bottom: 14px; }
-  .lobby .sub { color: #b9bde0; margin-bottom: 28px; }
-  .lobby .btn-ghost { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
-  .lobby .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px #fff; color: #fff; }
-  .lobby .btn-ghost kbd { background: rgba(255,255,255,.12); color: #cfd3f5; }
-  .contact { margin-top: 30px; display: grid; gap: 8px; font: 500 14px var(--mono); color: #cfd3f5; }
-  .contact a { text-decoration: none; }
-  .contact a:hover { color: #fff; text-decoration: underline; }
-  .form { background: rgba(255,255,255,.06); padding: 26px; clip-path: var(--cut); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
-  .form h3 { font: 700 20px var(--head); margin-bottom: 4px; }
-  .form p { font-size: 14px; color: #b9bde0; margin-bottom: 18px; }
-  .form label { display: block; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8f95c9; margin-bottom: 6px; }
-  .form input { width: 100%; margin-bottom: 14px; padding: 12px 14px; font: 15px 'Inter', sans-serif; color: #fff; background: rgba(0,0,0,.25);
-    border: 1px solid rgba(255,255,255,.16); outline: none; transition: border-color .2s, box-shadow .2s; }
-  .form input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,184,217,.25); }
-  .form .btn { width: 100%; justify-content: center; }
-  .form .msg { margin-top: 12px; font: 500 13px var(--mono); color: #4ade80; min-height: 1em; }
-  .hp { position: absolute; left: -9999px; }
+/* PROCESS */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; position: relative; }
+.step::before { counter-increment: s; content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 700 17px var(--head); margin-bottom: 16px; }
+.step h3 { margin-bottom: 8px; }
+.step p { color: var(--ink2); font-size: 16px; }
 
-  footer { padding: 26px 0 40px; text-align: center; font: 500 12px var(--mono); color: var(--ink3); letter-spacing: .08em; }
+/* EXPERIENCE */
+.jobs { display: grid; gap: 16px; }
+.job { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+.job .when { font-weight: 600; color: var(--accent2); font-size: 15px; }
+.job .org { color: var(--ink3); font-size: 15px; margin-top: 4px; }
+.job h3 { margin-bottom: 10px; }
+.job ul { padding-left: 20px; color: var(--ink2); display: grid; gap: 6px; font-size: 16px; }
+.job .hl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+details.more { margin-top: 16px; }
+details.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-weight: 600; color: var(--accent); }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary:hover { border-color: var(--accent); background: var(--soft); }
+details.more summary svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; transition: transform .2s; }
+details.more[open] summary svg { transform: rotate(180deg); }
+details.more .jobs { margin-top: 16px; }
+.edu { margin-top: 24px; color: var(--ink2); font-size: 16px; }
 
-  /* ACHIEVEMENT TOAST */
-  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: flex; gap: 14px; align-items: center; background: var(--ink); color: #fff;
-    padding: 14px 18px 14px 14px; clip-path: var(--cut); box-shadow: 0 0 0 2px var(--gold); transform: translateY(140%); transition: transform .5s cubic-bezier(.2,1.4,.4,1); max-width: calc(100vw - 40px); }
-  .toast.show { transform: none; }
-  .toast .tr { width: 40px; height: 40px; flex: none; display: grid; place-items: center; background: var(--gold); color: var(--ink);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font-size: 18px; }
-  .toast small { display: block; font: 700 10px var(--mono); letter-spacing: .14em; color: var(--gold); }
-  .toast b { font: 600 15px var(--head); }
+/* TOOLS */
+.tools { display: flex; flex-wrap: wrap; gap: 12px; }
+.tool { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-weight: 600; font-size: 16px; }
+.tool small { font-weight: 500; color: var(--ink3); font-size: 14px; }
+.tool.cert { border-color: #c7d4f5; background: var(--soft); }
 
-  /* REVEAL */
-  .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .rv.in { opacity: 1; transform: none; }
-  .rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
-  /* The opening screen animates on load and never waits for scrolling */
-  .hero .rv { opacity: 1; transform: none; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
-  .hero .rv.d1 { animation-delay: .1s; } .hero .rv.d2 { animation-delay: .2s; } .hero .rv.d3 { animation-delay: .3s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.cc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; }
+.cc .ico { width: 52px; height: 52px; border-radius: 14px; background: var(--soft); display: grid; place-items: center; margin-bottom: 18px; }
+.cc .ico svg { width: 26px; height: 26px; stroke: var(--accent2); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cc h3 { margin-bottom: 8px; }
+.cc p { color: var(--ink2); font-size: 16px; margin-bottom: 20px; }
+.cc .btn { width: 100%; }
+.cc form { display: grid; gap: 10px; }
+.cc label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.cc input { width: 100%; min-height: 50px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0 14px; font: 16px var(--body); color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.cc input:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+.cc .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.msg { font-size: 14.5px; min-height: 22px; }
+.msg.err { color: var(--bad); }
+.msg.ok { color: var(--ok); }
+.direct { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: center; font-size: 16px; }
+.direct a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink2); text-decoration: none; font-weight: 500; }
+.direct a:hover { color: var(--accent2); }
 
-  @media (max-width: 920px) {
-    .hero .wrap, .brief-grid, .lobby { grid-template-columns: 1fr; }
-    .hero .wrap { gap: 40px; }
-    .card-char { max-width: 440px; }
-    .abilities { grid-template-columns: 1fr 1fr; }
-    .lobby { padding: 36px 24px; }
-  }
-  @media (max-width: 640px) {
-    .navlinks { display: none; }
-    .abilities { grid-template-columns: 1fr; }
-    .ab.feat { grid-column: auto; }
-    .hero { padding-top: 40px; }
-    section { padding: 60px 0; }
-    .tip-box { grid-template-columns: 1fr; padding: 22px; }
-    .tip-label { justify-self: start; }
-    .brief dl { grid-template-columns: 1fr; gap: 2px; }
-    .brief dd { margin-bottom: 8px; }
-    .btn { padding: 13px 18px; }
-    .ctas .btn { flex: 1 1 100%; justify-content: center; }
-    .nav-book { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    .rv { opacity: 1; transform: none; }
-  }
+footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 15px; color: var(--ink3); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: var(--ink2); text-decoration: none; }
+
+/* Mobile sticky actions */
+.mbar { display: none; }
+
+/* Gentle reveal */
+.rv { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  * { transition: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1140px) {
+  .panel { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+}
+@media (max-width: 1000px) {
+  .services { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid .cc:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  :root { --navh: 64px; }
+  .navlinks, .nav .nav-book { display: none; }
+  .menu-btn { display: inline-flex; }
+  .mobile-menu { display: block; position: fixed; inset: var(--navh) 0 auto 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(15,23,42,.08); padding: 12px 20px 20px; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .2s; z-index: 99; }
+  .mobile-menu.open { transform: none; opacity: 1; visibility: visible; }
+  .mobile-menu a { display: flex; align-items: center; min-height: 54px; font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .mobile-menu a:last-child { border: 0; }
+  .hero { padding: 36px 0 56px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .photo { max-width: 420px; width: 100%; margin: 0 auto; order: -1; }
+  .photo img { aspect-ratio: 1 / 1; }
+  .photo .tagcard { left: 12px; bottom: 12px; }
+  .stats .wrap { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .steps { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; gap: 8px; }
+  section { padding: 72px 0; }
+  .mbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .25s; }
+  .mbar.show { transform: none; }
+  .mbar a { min-height: 50px; padding: 0 8px; font-size: 15px; gap: 6px; }
+  body { padding-bottom: 76px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { width: calc(100% - 32px); }
+  .ctas { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .tab { padding: 0 10px; }
+  .panel { padding: 20px; border-radius: 16px; }
+  .doc-pad { padding: 18px; }
+  .inv-parties { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .pipe { grid-template-columns: repeat(4, 160px); }
+  .browser .scr { grid-template-columns: 1fr; }
+  .browser .scr img { display: none; }
+  .feat-list { grid-template-columns: 1fr; }
+  .brief dl { grid-template-columns: 1fr; }
+  .brief dt { border-bottom: 0; padding-bottom: 0; }
+  .note { padding: 20px; }
+  .note .btn { width: 100%; }
+  .stat b { font-size: 28px; }
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="xpbar" aria-hidden="true"><span id="xp"></span></div>
-<canvas id="particles" aria-hidden="true"></canvas>
-
-<nav>
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Hargiemaestro home"><span class="hex">HM</span><span>Hargie<b>maestro</b></span></a>
-    <div class="navlinks">
-      <a href="#abilities">Abilities</a>
-      <a href="#quests">Quest log</a>
-      <a href="#inventory">Inventory</a>
-      <a href="#lobby">Contact</a>
-    </div>
-    <a class="btn btn-primary sm nav-book" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+    <a class="logo" href="#top" aria-label="Hargiemaestro, back to top"><span class="mark">HM</span><span>Hargie<b>maestro</b></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#samples">Work samples</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn sm nav-book" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-</nav>
-
-<!-- HERO: CHARACTER SELECT -->
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="tag rv"><span class="dot"></span>Player 01 · Available full-time</div>
-      <h1 class="rv d1">Sales instinct.<br><span class="g">AI speed.</span><br>Results that close.</h1>
-      <p class="lede rv d2">I'm Hargie, a virtual professional with 7+ years supporting international clients, including 3 years with a Los Angeles law firm. I follow up your leads, support your real estate deals, handle claims and billing, and automate the busywork with AI.</p>
-      <div class="ctas rv d3">
-        <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call <kbd>B</kbd></a>
-        <a class="btn btn-ghost" href="#resume">Request resume <kbd>R</kbd></a>
-        <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email me <kbd>E</kbd></a>
-      </div>
-      <div class="quick rv d3">
-        <span>Quezon City, PH · Remote</span>
-        <a href="https://www.linkedin.com/in/hargie-villanueva-776ab8240" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-    </div>
-
-    <div class="card-char rv d2" id="charcard">
-      <div class="portrait">
-        <div class="badge-on"><i></i>Online</div>
-        <div class="scan"></div>
-        <img id="photo" src="photo.jpg" alt="Hargie Villanueva smiling, in a white shirt" width="1152" height="2048">
-        <div class="plate">
-          <div>
-            <div class="cl">Class · Virtual Professional</div>
-            <div class="nm">Hargie Villanueva</div>
-          </div>
-          <div class="lvl"><small>LVL</small><b>7</b></div>
-        </div>
-      </div>
-      <div class="xp">
-        <div class="xp-top"><span>XP · 7+ years</span><span>Next: your team</span></div>
-        <div class="bar"><i data-w="78"></i></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="k">Leads / day <b>40+</b></div><div class="bar"><i data-w="80"></i></div></div>
-        <div class="stat"><div class="k">Calls / day <b>80–100</b></div><div class="bar"><i data-w="95"></i></div></div>
-        <div class="stat"><div class="k">Quality score <b>90%</b></div><div class="bar"><i data-w="90"></i></div></div>
-        <div class="stat"><div class="k">Collected / day <b>~$10K</b></div><div class="bar"><i data-w="85"></i></div></div>
-      </div>
-    </div>
-  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#samples">Work samples</a>
+    <a href="#experience">Experience</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<div class="tip">
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
   <div class="wrap">
-    <div class="tip-box rv">
-      <span class="tip-label">Loading tip</span>
-      <div>
-        <q>The victorious strategist only seeks battle after the victory has been won.</q>
-        <cite>Sun Tzu · The Art of War (trans. Lionel Giles)</cite>
+    <div>
+      <div class="avail"><i></i>Available for new clients</div>
+      <h1>Sales instinct. <span>AI speed.</span> Results that close.</h1>
+      <p class="lede">I'm Hargie, a virtual professional with 7+ years of experience. I follow up your leads, send your invoices, collect your payments and set up AI tools that save your team hours, so you can focus on growing your business.</p>
+      <div class="ctas">
+        <a class="btn" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
+        <a class="btn" href="mailto:Hargiejalea23@gmail.com">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email me</a>
+        <a class="btn" href="#resume">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Get resume</a>
       </div>
-      <div class="loader"><i></i></div>
+      <div class="meta">
+        <span>Based in Quezon City, Philippines · Works remotely</span>
+        <a href="https://www.linkedin.com/in/hargie-villanueva-776ab8240" target="_blank" rel="noopener">LinkedIn profile</a>
+      </div>
     </div>
+    <div class="photo">
+      <img src="photo.jpg" alt="Hargie Villanueva smiling, in a white shirt" width="1152" height="2048" fetchpriority="high">
+      <div class="tagcard"><strong>Hargie Villanueva</strong><span>Virtual Professional · HubSpot certified</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" aria-label="Results at a glance">
+  <div class="wrap">
+    <div class="stat"><b>40+</b><span>leads followed up a day</span></div>
+    <div class="stat"><b>~$10K</b><span>in payments collected a day</span></div>
+    <div class="stat"><b>20+</b><span>invoices created a day</span></div>
+    <div class="stat"><b>90%</b><span>customer quality score</span></div>
+  </div>
+</div>
+<div class="brands">
+  <div class="wrap">
+    <p>Experience with teams at</p>
+    <ul>
+      <li>Rodriguez Law Group</li><li>Airbnb</li><li>Manulife</li><li>PartnerHero</li><li>VXI</li><li>Alorica</li>
+    </ul>
   </div>
 </div>
 
-<!-- ABILITIES -->
-<section id="abilities">
+<!-- SERVICES -->
+<section id="services">
   <div class="wrap">
     <div class="sh rv">
-      <div><div class="idx">// 01 · ABILITIES</div><h2>What I bring to your team</h2></div>
-      <p>Six skills, all tested in real work. Real estate is my main focus, but these work for any business that runs on calls, clients and paperwork.</p>
+      <div class="eyebrow">Services</div>
+      <h2>What I can take off your plate</h2>
+      <p>Pick one area or combine a few. Real estate is my main focus, but these work for any business that runs on leads, clients and paperwork.</p>
     </div>
-    <div class="abilities">
-      <article class="ab feat rv">
-        <span class="key">Q</span>
+    <div class="services">
+      <article class="svc feat rv">
+        <span class="pill">Main focus</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
-        <h3>Real Estate Support</h3>
-        <p>Your back office for deals: I keep leads warm, files tidy and clients updated, so agents can stay in the field.</p>
+        <h3>Real estate support</h3>
+        <p>Your back office for deals, so agents can stay in the field.</p>
         <ul>
-          <li>Follow up with buyer and seller leads until they're ready to talk</li>
-          <li>Prepare listings and transaction paperwork</li>
-          <li>Take calls about property disputes with care</li>
-          <li>Keep HubSpot contacts clean and reminders automated</li>
+          <li>Buyer and seller lead follow-up</li>
+          <li>Listing and transaction paperwork</li>
+          <li>Property dispute calls handled with care</li>
         </ul>
-        <div class="type">Main specialty · Book a call to discuss</div>
       </article>
-      <article class="ab rv d1">
-        <span class="key">W</span>
+      <article class="svc rv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-        <h3>Lead Follow-up</h3>
-        <p>From first call to signed client, 40+ leads a day at a Los Angeles law firm.</p>
+        <h3>Lead follow-up</h3>
+        <p>Every lead gets a fast reply, from first call to signed client.</p>
         <ul>
-          <li>Fast, consistent follow-up</li>
+          <li>40+ leads a day handled</li>
           <li>Client onboarding</li>
-          <li>Pipeline kept up to date</li>
+          <li>Your pipeline kept up to date</li>
         </ul>
       </article>
-      <article class="ab rv">
-        <span class="key">E</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
-        <h3>Claims Handling</h3>
-        <p>Claims run from first contact to close, about 20 a day at Airbnb.</p>
+      <article class="svc rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
+        <h3>Billing &amp; collections</h3>
+        <p>Invoices out on time and payments in, without awkward chasing.</p>
         <ul>
-          <li>Phone, email and chat</li>
-          <li>Refunds and discounts calculated</li>
+          <li>20+ invoices and 20–30 accounting entries a day</li>
+          <li>~$10K a day in client payments collected</li>
+          <li>Automated payment reminders</li>
+        </ul>
+      </article>
+      <article class="svc rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+        <h3>Claims handling</h3>
+        <p>Claims managed from first contact to close, like I did at Airbnb.</p>
+        <ul>
+          <li>About 20 claims a day</li>
+          <li>Refunds and discounts worked out</li>
           <li>Cases sent to the right team</li>
         </ul>
       </article>
-      <article class="ab rv d1">
-        <span class="key">R</span>
+      <article class="svc rv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
-        <h3>Legal Support</h3>
+        <h3>Legal support</h3>
         <p>Three years as senior paralegal for a Los Angeles law firm.</p>
         <ul>
           <li>Confidential caller screening</li>
-          <li>Opening documents, 3+ clients a day</li>
+          <li>New client documents, 3+ a day</li>
           <li>Calendars for the CEO and 15 staff</li>
         </ul>
       </article>
-      <article class="ab rv d2">
-        <span class="key">D</span>
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
-        <h3>Admin &amp; Billing</h3>
-        <p>Your money and schedule, handled with care.</p>
-        <ul>
-          <li>20+ invoices a day</li>
-          <li>20–30 accounting entries a day</li>
-          <li>~$10K a day in client payments collected</li>
-        </ul>
-      </article>
-      <article class="ab rv d3">
-        <span class="key">F</span>
+      <article class="svc rv">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
-        <h3>AI Automation &amp; CRM</h3>
-        <p>I build the systems that do the repetitive work for you.</p>
+        <h3>AI automation &amp; CRM</h3>
+        <p>Systems that do the repetitive work for you.</p>
         <ul>
           <li>AI intake and admin workflows</li>
           <li>HubSpot setup, scoring and routing</li>
-          <li>Automated reminders and follow-ups</li>
+          <li>Automatic reminders and follow-ups</li>
+        </ul>
+      </article>
+      <article class="svc rv">
+        <span class="pill new">New</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M2 8h20"/></svg></div>
+        <h3>Simple websites &amp; landing pages</h3>
+        <p>A clean, mobile-friendly page that gets you booked calls. I built this site.</p>
+        <ul>
+          <li>Booking and contact links</li>
+          <li>Lead and request forms</li>
+          <li>Looks good on phones</li>
         </ul>
       </article>
     </div>
-    <div class="ab-cta rv">No price list. Every team is different, so let's talk about yours.
-      <a class="btn btn-primary sm" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call to discuss</a>
+    <div class="note rv">
+      <span><strong>No fixed price list.</strong> Every business is different, so let's talk about yours.</span>
+      <a class="btn" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call to discuss</a>
     </div>
   </div>
 </section>
 
-<div class="tip">
-  <div class="wrap">
-    <div class="tip-box rv">
-      <span class="tip-label">Loading tip</span>
-      <div>
-        <q>There is nothing impossible to him who will try.</q>
-        <cite>Alexander the Great (attributed)</cite>
-      </div>
-      <div class="loader"><i></i></div>
-    </div>
-  </div>
-</div>
-
-<!-- QUEST LOG -->
-<section id="quests">
+<!-- WORK SAMPLES -->
+<section id="samples" class="alt">
   <div class="wrap">
     <div class="sh rv">
-      <div><div class="idx">// 02 · QUEST LOG</div><h2>Completed quests</h2></div>
-      <p>Seven roles in sales, support, claims, collections and legal operations.</p>
+      <div class="eyebrow">Work samples</div>
+      <h2>See how I work</h2>
+      <p>Examples of what I create for clients every day. Names and amounts are made up to protect client privacy. The format is the one I use.</p>
     </div>
-    <div class="quests">
-      <div class="q main rv">
-        <div class="node">01</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Business Development Manager &amp; Senior Paralegal <span class="flag">MAIN QUEST</span></h3><span class="when">2023 – 2026</span></div>
-          <div class="org">Rodriguez Law Group, Inc. · Los Angeles, CA (Remote)</div>
+
+    <div class="tabs rv" role="tablist" aria-label="Work samples">
+      <button class="tab" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="true">Invoice</button>
+      <button class="tab" role="tab" id="t-col" aria-controls="p-col" aria-selected="false" tabindex="-1">Collections tracker</button>
+      <button class="tab" role="tab" id="t-mail" aria-controls="p-mail" aria-selected="false" tabindex="-1">Payment reminder</button>
+      <button class="tab" role="tab" id="t-pipe" aria-controls="p-pipe" aria-selected="false" tabindex="-1">Lead pipeline</button>
+      <button class="tab" role="tab" id="t-brief" aria-controls="p-brief" aria-selected="false" tabindex="-1">Client summary</button>
+      <button class="tab" role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Website</button>
+    </div>
+
+    <!-- Invoice -->
+    <div class="panel" role="tabpanel" id="p-inv" aria-labelledby="t-inv" tabindex="0">
+      <div class="why">
+        <h3>Clear invoices that get paid</h3>
+        <p>Clients pay faster when an invoice is easy to read. I create 20+ a day and record each one in your books.</p>
+        <ul>
+          <li>Itemized services and fees</li>
+          <li>Clear due date and payment terms</li>
+          <li>Reminder scheduled as soon as it's sent</li>
+        </ul>
+        <span class="disclaimer">Sample · names and amounts are made up</span>
+      </div>
+      <div class="doc"><div class="doc-pad">
+        <div class="inv-top">
+          <div><h4>INVOICE</h4><div class="muted">#INV-1042</div></div>
+          <div style="text-align:right"><span class="chip info">Sent · reminder scheduled</span><div class="muted" style="margin-top:6px;font-size:14px">Issued Mar 3 · Due Mar 18</div></div>
+        </div>
+        <div class="inv-parties">
+          <div><small>From</small><b>Bayside Realty Group</b><br><span class="muted">Sample business</span></div>
+          <div><small>Bill to</small><b>Jordan Lee</b><br><span class="muted">Sample client</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Initial consultation</td><td class="num">1</td><td class="num">$250.00</td><td class="num">$250.00</td></tr>
+            <tr><td>Document preparation</td><td class="num">3 hrs</td><td class="num">$150.00</td><td class="num">$450.00</td></tr>
+            <tr><td>Filing fee</td><td class="num">1</td><td class="num">$85.00</td><td class="num">$85.00</td></tr>
+          </tbody>
+        </table>
+        <div class="totals">
+          <div><span class="muted">Subtotal</span><span>$785.00</span></div>
+          <div><span class="muted">Paid</span><span>$0.00</span></div>
+          <div class="due"><span>Balance due</span><span>$785.00</span></div>
+        </div>
+        <div class="inv-foot"><span>Terms: Net 15</span><span>Pay by card or bank transfer</span></div>
+      </div></div>
+    </div>
+
+    <!-- Collections -->
+    <div class="panel" role="tabpanel" id="p-col" aria-labelledby="t-col" tabindex="0" hidden>
+      <div class="why">
+        <h3>Collections tracked, nothing forgotten</h3>
+        <p>I collected about $10,000 a day for a law firm and met a $160,000 monthly goal in collections. A simple tracker shows who owes what and the next step for each account.</p>
+        <ul>
+          <li>Every account has a next step and a date</li>
+          <li>Polite, consistent follow-up</li>
+          <li>Weekly progress against your goal</li>
+        </ul>
+        <span class="disclaimer">Sample · names and amounts are made up</span>
+      </div>
+      <div class="doc">
+        <div class="col-head">
+          <div><h4>Collections · this week</h4><span class="muted" style="font-size:14px">5 open accounts</span></div>
+          <div style="text-align:right;min-width:200px;flex:1;max-width:280px">
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span class="muted">Collected</span><b>$9,450 of $12,000</b></div>
+            <div class="progress"><i data-w="79"></i></div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Account</th><th class="num">Amount due</th><th>Days late</th><th>Next step</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Jordan Lee</b></td><td class="num">$785</td><td>Not due</td><td>Reminder Mar 15</td><td><span class="chip info">Scheduled</span></td></tr>
+              <tr><td><b>Kim Alvarez</b></td><td class="num">$1,200</td><td>5</td><td>Call today</td><td><span class="chip warn">Follow up</span></td></tr>
+              <tr><td><b>Sam Patel</b></td><td class="num">$640</td><td>12</td><td>Payment plan sent</td><td><span class="chip warn">Plan offered</span></td></tr>
+              <tr><td><b>Dana Cruz</b></td><td class="num">$2,350</td><td>31</td><td>Escalate to owner</td><td><span class="chip bad">Overdue</span></td></tr>
+              <tr><td><b>Chris Moore</b></td><td class="num">$980</td><td>&mdash;</td><td>Receipt sent</td><td><span class="chip ok">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reminder email -->
+    <div class="panel" role="tabpanel" id="p-mail" aria-labelledby="t-mail" tabindex="0" hidden>
+      <div class="why">
+        <h3>Friendly reminders that run on their own</h3>
+        <p>I set up automatic fee reminders, so clients are nudged politely and nobody has to chase them by hand.</p>
+        <ul>
+          <li>Friendly tone that keeps the relationship</li>
+          <li>One click to pay</li>
+          <li>Sent automatically on a set schedule</li>
+        </ul>
+        <span class="disclaimer">Sample · names and amounts are made up</span>
+      </div>
+      <div class="doc">
+        <div class="mail-head">
+          <div><span class="muted">To:</span> <b>Jordan Lee</b></div>
+          <div><span class="muted">Subject:</span> <b>Friendly reminder: Invoice #INV-1042 is due Friday</b></div>
+        </div>
+        <div class="mail-body">
+          <p>Hi Jordan,</p>
+          <p>I hope your week is going well. This is a friendly reminder that invoice <b>#INV-1042</b> for <b>$785.00</b> is due this Friday, March 18.</p>
+          <p>You can pay securely online with the button below. If you've already paid, thank you, and please ignore this message.</p>
+          <span class="paybtn">Pay invoice</span>
+          <p>Questions about the invoice? Just reply to this email.</p>
+          <p>Best regards,<br>Bayside Realty Group</p>
+        </div>
+        <div class="flow" aria-label="Reminder schedule">
+          <div><b>3 days before</b>Friendly reminder</div>
+          <div><b>On the due date</b>Due today notice</div>
+          <div><b>7 days after</b>Follow-up and phone call</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="panel" role="tabpanel" id="p-pipe" aria-labelledby="t-pipe" tabindex="0" hidden>
+      <div class="why">
+        <h3>Leads move forward, not forgotten</h3>
+        <p>I handled 40+ leads a day and set up HubSpot pipelines with scoring and routing. You always see where each lead stands.</p>
+        <ul>
+          <li>Every lead contacted fast</li>
+          <li>Clear stages from new lead to signed client</li>
+          <li>Hot leads flagged for you right away</li>
+        </ul>
+        <span class="disclaimer">Sample · names are made up</span>
+      </div>
+      <div class="doc">
+        <div class="pipe">
+          <div class="pcol"><h5>New <span>3</span></h5>
+            <div class="pcard"><b>Ana Reyes</b><span>Website form · Buyer</span><br><span class="chip bad">Hot lead</span></div>
+            <div class="pcard"><b>Mark Tan</b><span>Referral · Seller</span></div>
+            <div class="pcard"><b>Liza Gomez</b><span>Facebook ad · Buyer</span></div>
+          </div>
+          <div class="pcol"><h5>Contacted <span>2</span></h5>
+            <div class="pcard"><b>Paul Rivera</b><span>Called · left voicemail</span><br><span class="chip warn">Retry tomorrow</span></div>
+            <div class="pcard"><b>Grace Lim</b><span>Emailed info pack</span></div>
+          </div>
+          <div class="pcol"><h5>Call booked <span>2</span></h5>
+            <div class="pcard"><b>Ben Ortiz</b><span>Thu 10:00 AM</span><br><span class="chip info">Booked</span></div>
+            <div class="pcard"><b>Ivy Santos</b><span>Fri 2:30 PM</span></div>
+          </div>
+          <div class="pcol"><h5>Signed <span>1</span></h5>
+            <div class="pcard"><b>Leo Cruz</b><span>Onboarding docs sent</span><br><span class="chip ok">Won</span></div>
+          </div>
+        </div>
+        <div class="pipe-foot"><span>8 active leads</span><span>Avg. first reply: same day</span></div>
+      </div>
+    </div>
+
+    <!-- Client summary -->
+    <div class="panel" role="tabpanel" id="p-brief" aria-labelledby="t-brief" tabindex="0" hidden>
+      <div class="why">
+        <h3>Every new lead, summed up in seconds</h3>
+        <p>Before anyone picks up the phone, your team knows the issue, the deadline and the next step.</p>
+        <ul>
+          <li>Key facts on one screen</li>
+          <li>Deadlines flagged</li>
+          <li>Clear next step</li>
+        </ul>
+        <span class="disclaimer">Sample · client is made up</span>
+      </div>
+      <div class="doc brief"><div class="doc-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-family:var(--head);font-size:18px">New client summary</b><span class="chip info">New lead</span></div>
+        <dl>
+          <dt>Caller</dt><dd>Maria S., homeowner</dd>
+          <dt>Issue</dt><dd>Neighbor's fence may cross her property line</dd>
+          <dt>Deadline</dt><dd class="urg">Reply to letter due in 14 days</dd>
+          <dt>On file</dt><dd>Deed and letter; survey requested</dd>
+          <dt>Next step</dt><dd>Conflict check, then consultation</dd>
+        </dl>
+      </div></div>
+    </div>
+
+    <!-- Website -->
+    <div class="panel" role="tabpanel" id="p-web" aria-labelledby="t-web" tabindex="0" hidden>
+      <div class="why">
+        <h3>You're looking at it</h3>
+        <p>I designed and built this website myself. I can make a simple, clean site or landing page for your business too.</p>
+        <ul>
+          <li>Works well on phones and computers</li>
+          <li>Connected to your booking calendar</li>
+          <li>Forms that collect leads and requests</li>
+        </ul>
+        <a class="btn" href="#contact">Ask about a website</a>
+      </div>
+      <div class="doc site-mock">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>hargiejalea23-ship-it.github.io/HargieMaestro-VirtualProfessional</span></div>
+          <div class="scr">
+            <div class="l">
+              <b>Sales instinct. <span>AI speed.</span> Results that close.</b>
+              <div class="skel" style="width:95%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div>
+              <div class="mini-btns"><i></i><i></i><i></i></div>
+            </div>
+            <img src="photo.jpg" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="feat-list">
+          <div>✓ Book a call button</div>
+          <div>✓ Resume request form</div>
+          <div>✓ Mobile menu and quick actions</div>
+          <div>✓ Fast and lightweight</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">How it works</div>
+      <h2>Getting started is simple</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Book a call</h3><p>Pick a time on my calendar and tell me what's slowing your business down.</p></div>
+      <div class="step rv"><h3>Get a plan</h3><p>I'll tell you honestly which tasks I can take off your plate and how.</p></div>
+      <div class="step rv"><h3>We get to work</h3><p>I set up the tools, learn your process and start handling the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">Experience</div>
+      <h2>7+ years of real results</h2>
+      <p>Sales, billing, collections, claims and legal support for teams in the US and the Philippines.</p>
+    </div>
+    <div class="jobs">
+      <article class="job rv">
+        <div><div class="when">2023 – 2026</div><div class="org">Rodriguez Law Group, Inc.<br>Los Angeles, CA · Remote</div></div>
+        <div>
+          <h3>Business Development Manager &amp; Senior Paralegal</h3>
           <ul>
-            <li>Managed 40+ leads a day, guiding clients from first call to onboarding</li>
-            <li>Launched an AI-based intake and admin workflow that reduced manual handling</li>
-            <li>Screened confidential divorce, child custody and real estate dispute calls</li>
-            <li>Prepared documents for 3+ new clients a day; ran calendars for the CEO and 15 staff</li>
+            <li>Managed 40+ leads a day, from first call to signed client</li>
             <li>Created 20+ invoices and recorded 20–30 accounting entries a day</li>
             <li>Collected about $10,000 a day in client payments and automated fee reminders</li>
+            <li>Launched an AI intake and admin workflow that cut manual work</li>
+            <li>Managed calendars for the CEO and 15 staff</li>
           </ul>
-          <div class="rewards"><span class="rw">+40 leads/day</span><span class="rw">+$10K/day collected</span><span class="rw">AI workflow unlocked</span></div>
+          <div class="hl"><span class="chip info">40+ leads a day</span><span class="chip ok">~$10K collected a day</span></div>
         </div>
-      </div>
-      <div class="q rv">
-        <div class="node">02</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Virtual Assistant &amp; CRM Specialist</h3><span class="when">2023 – 2025</span></div>
-          <div class="org">Arter McGee · Freelance (Remote)</div>
+      </article>
+      <article class="job rv">
+        <div><div class="when">2018 – 2022</div><div class="org">Alorica</div></div>
+        <div>
+          <h3>Collections Specialist</h3>
+          <ul><li>Worked 20 accounts a day, following collection rules, and met a $160,000 monthly goal</li></ul>
+          <div class="hl"><span class="chip ok">$160K monthly goal met</span></div>
+        </div>
+      </article>
+      <article class="job rv">
+        <div><div class="when">2022</div><div class="org">Airbnb</div></div>
+        <div>
+          <h3>Claims Specialist</h3>
           <ul>
-            <li>Set up HubSpot CRM and built lead workflows with scoring and routing rules</li>
-            <li>Cleaned customer data and connected email marketing, sales tools and web forms</li>
+            <li>Resolved about 20 claims a day by phone, email and chat</li>
+            <li>Processed refunds and worked out discounts</li>
+            <li>Routed Spanish-language and special cases to the right team</li>
           </ul>
         </div>
-      </div>
-      <div class="q rv">
-        <div class="node">03</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Technical HubSpot Support</h3><span class="when">2022 – 2023</span></div>
-          <div class="org">PartnerHero · NCR, Philippines (Hybrid)</div>
-          <ul><li>Handled 20 phone, chat and email interactions a day with a 90% quality score</li></ul>
-          <div class="rewards"><span class="rw">90% quality score</span></div>
-        </div>
-      </div>
-      <div class="q rv">
-        <div class="node">04</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Claims Specialist</h3><span class="when">2022</span></div>
-          <div class="org">Airbnb</div>
-          <ul>
-            <li>Resolved about 20 claims a day by phone, email and chat, from first contact to close</li>
-            <li>Processed refunds, calculated discounts and helped customers keep using Airbnb</li>
-            <li>Routed out-of-scope and Spanish-language cases to the right team</li>
-          </ul>
-        </div>
-      </div>
-      <div class="q rv">
-        <div class="node">05</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Sales Specialist</h3><span class="when">2021 – 2022</span></div>
-          <div class="org">VXI Global Solutions · On-site</div>
-          <ul><li>Answered 80–100 calls a day, resolving concerns and meeting a daily sales quota</li></ul>
-          <div class="rewards"><span class="rw">100 calls/day</span></div>
-        </div>
-      </div>
-      <div class="q rv">
-        <div class="node">06</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Customer Service Representative</h3><span class="when">2020 – 2021</span></div>
-          <div class="org">Manulife · NCR, Philippines (Hybrid)</div>
-          <ul>
-            <li>Answered 40–60 inbound calls a day and made follow-up calls to 10 clients</li>
-            <li>Handled 60–80 emails a day and answered chats within 60 seconds</li>
-          </ul>
-        </div>
-      </div>
-      <div class="q rv">
-        <div class="node">07</div>
-        <div class="q-body">
-          <div class="q-top"><h3>Collections Specialist</h3><span class="when">2018 – 2022</span></div>
-          <div class="org">Alorica</div>
-          <ul><li>Collected on 20 accounts a day in compliance, meeting a $160,000 monthly goal</li></ul>
-          <div class="rewards"><span class="rw">$160K/month goal met</span></div>
-        </div>
-      </div>
+      </article>
     </div>
+
+    <details class="more">
+      <summary>See all experience (4 more) <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="jobs">
+        <article class="job">
+          <div><div class="when">2023 – 2025</div><div class="org">Arter McGee · Freelance, Remote</div></div>
+          <div><h3>Virtual Assistant &amp; CRM Specialist</h3>
+            <ul><li>Set up HubSpot CRM with lead scoring and routing rules</li><li>Cleaned customer data and connected email, sales tools and web forms</li></ul></div>
+        </article>
+        <article class="job">
+          <div><div class="when">2022 – 2023</div><div class="org">PartnerHero · Hybrid</div></div>
+          <div><h3>Technical HubSpot Support</h3><ul><li>Handled 20 phone, chat and email conversations a day with a 90% quality score</li></ul></div>
+        </article>
+        <article class="job">
+          <div><div class="when">2021 – 2022</div><div class="org">VXI Global Solutions</div></div>
+          <div><h3>Sales Specialist</h3><ul><li>Answered 80–100 calls a day and met a daily sales quota</li></ul></div>
+        </article>
+        <article class="job">
+          <div><div class="when">2020 – 2021</div><div class="org">Manulife · Hybrid</div></div>
+          <div><h3>Customer Service Representative</h3><ul><li>Answered 40–60 calls and 60–80 emails a day; replied to chats within 60 seconds</li></ul></div>
+        </article>
+      </div>
+    </details>
+    <p class="edu">Education: BS Psychology (college level), Dr. Carlos S. Lanting College, 2019–2023.</p>
   </div>
 </section>
 
-<div class="tip">
-  <div class="wrap">
-    <div class="tip-box rv">
-      <span class="tip-label">Loading tip</span>
-      <div>
-        <q>Let your plans be dark and impenetrable as night, and when you move, fall like a thunderbolt.</q>
-        <cite>Sun Tzu · The Art of War (trans. Lionel Giles)</cite>
-      </div>
-      <div class="loader"><i></i></div>
-    </div>
-  </div>
-</div>
-
-<!-- INVENTORY -->
-<section id="inventory">
+<!-- TOOLS -->
+<section id="tools">
   <div class="wrap">
     <div class="sh rv">
-      <div><div class="idx">// 03 · INVENTORY</div><h2>Equipped tools</h2></div>
-      <p>The tools I use every day, plus a BS Psychology background (college level) for reading people on calls.</p>
+      <div class="eyebrow">Tools</div>
+      <h2>Tools I use every day</h2>
+      <p>Already using one of these? I can start without a long learning curve.</p>
     </div>
-    <div class="inv">
-      <div class="item leg rv"><div class="rar">Legendary</div><h4>HubSpot</h4><p>CRM · Certified 2023–24</p></div>
-      <div class="item epic rv d1"><div class="rar">Epic</div><h4>Claude AI</h4><p>AI workflows</p></div>
-      <div class="item epic rv d2"><div class="rar">Epic</div><h4>Clio</h4><p>Legal cases</p></div>
-      <div class="item rare rv"><div class="rar">Rare</div><h4>Salesforce</h4><p>CRM</p></div>
-      <div class="item rare rv d1"><div class="rar">Rare</div><h4>QuickBooks</h4><p>Accounting</p></div>
-      <div class="item rare rv d2"><div class="rar">Rare</div><h4>Google Workspace</h4><p>Email, docs, calendars</p></div>
-      <div class="item rv"><div class="rar">Common</div><h4>Monday.com</h4><p>Projects</p></div>
-      <div class="item rv d1"><div class="rar">Common</div><h4>Canva</h4><p>Design</p></div>
-      <div class="item rv d2"><div class="rar">Common</div><h4>Hubstaff</h4><p>Time tracking</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- MISSION BRIEF -->
-<section id="brief">
-  <div class="wrap brief-grid">
-    <div class="rv">
-      <div class="idx" style="font:500 12px var(--mono);color:var(--blue);letter-spacing:.14em;margin-bottom:8px">// 04 · MISSION BRIEF</div>
-      <h2 style="margin-bottom:14px">How I hand off a new lead</h2>
-      <p style="color:var(--ink2);max-width:440px">Every new caller gets a summary like this, so your team knows the matter, the deadline and the next step before anyone picks up the phone. This client is made up; the format is the one I use.</p>
-    </div>
-    <div class="brief rv d1">
-      <div class="bt"><span>NEW CLIENT SUMMARY</span><span>SAMPLE</span></div>
-      <dl>
-        <dt>Caller</dt><dd>Maria S., homeowner, new lead</dd>
-        <dt>Matter</dt><dd>Neighbor's fence may cross her property line</dd>
-        <dt>Urgent</dt><dd class="urg">Reply to letter due in 14 days</dd>
-        <dt>On file</dt><dd>Deed and letter; survey requested</dd>
-        <dt>Next step</dt><dd class="typed">Conflict check, then consult</dd>
-      </dl>
+    <div class="tools rv">
+      <span class="tool cert">HubSpot <small>Certified 2023–24</small></span>
+      <span class="tool">Claude AI <small>AI workflows</small></span>
+      <span class="tool">QuickBooks <small>Accounting</small></span>
+      <span class="tool">Clio <small>Legal case management</small></span>
+      <span class="tool">Salesforce <small>CRM</small></span>
+      <span class="tool">Google Workspace <small>Email, docs, calendar</small></span>
+      <span class="tool">Monday.com <small>Projects</small></span>
+      <span class="tool">Canva <small>Design</small></span>
+      <span class="tool">Hubstaff <small>Time tracking</small></span>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final" id="lobby">
+<!-- CONTACT -->
+<section id="contact" class="alt">
   <div class="wrap">
-    <div class="lobby rv">
-      <div>
-        <div class="idx" style="font:500 12px var(--mono);color:var(--cyan);letter-spacing:.14em;margin-bottom:8px">// 05 · READY TO QUEUE?</div>
-        <h2>Add me to your party.</h2>
-        <p class="sub">Book a call and tell me what's slowing your team down. I'll tell you honestly how I can help.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
-          <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email me</a>
-        </div>
-        <div class="contact">
-          <a href="mailto:Hargiejalea23@gmail.com">✉ Hargiejalea23@gmail.com</a>
-          <a href="tel:+639171779216">☎ +63 917 177 9216</a>
-          <a href="https://www.linkedin.com/in/hargie-villanueva-776ab8240" target="_blank" rel="noopener">in LinkedIn: Hargie Villanueva</a>
-        </div>
+    <div class="sh rv" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's talk about your business</h2>
+      <p>Choose whatever is easiest for you. I'll get back to you personally.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="cc rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Book a call</h3>
+        <p>Pick a time that works for you on my Google Calendar.</p>
+        <a class="btn" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
       </div>
-      <form class="form" id="resume" novalidate>
-        <h3>Request my resume</h3>
+      <div class="cc rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+        <h3>Email me</h3>
+        <p>Tell me what you need help with at Hargiejalea23@gmail.com.</p>
+        <a class="btn" href="mailto:Hargiejalea23@gmail.com">Email me</a>
+      </div>
+      <div class="cc rv" id="resume">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Get my resume</h3>
         <p>Leave your details and I'll email my resume to you personally.</p>
-        <label for="f-name">Name</label>
-        <input id="f-name" name="name" autocomplete="name" required>
-        <label for="f-email">Email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required>
-        <label for="f-company">Company</label>
-        <input id="f-company" name="company" autocomplete="organization">
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-primary" type="submit">Send request</button>
-        <div class="msg" id="f-msg" role="status"></div>
-      </form>
+        <form id="resume-form" novalidate>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <label for="f-company">Company (optional)</label>
+          <input id="f-company" name="company" autocomplete="organization">
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Send request</button>
+          <div class="msg" id="f-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+    <div class="direct">
+      <a href="tel:+639171779216">Phone: +63 917 177 9216</a>
+      <a href="https://www.linkedin.com/in/hargie-villanueva-776ab8240" target="_blank" rel="noopener">LinkedIn: Hargie Villanueva</a>
     </div>
   </div>
 </section>
 
-<footer>© 2026 Hargiemaestro · Hargie Villanueva · GG</footer>
+</main>
 
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <div class="tr">★</div>
-  <div><small>ACHIEVEMENT UNLOCKED</small><b id="toast-text">Explorer: you read the whole quest log</b></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hargiemaestro · Hargie Villanueva</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Mobile quick actions -->
+<div class="mbar" id="mbar" aria-label="Quick actions">
+  <a class="btn" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn light" href="mailto:Hargiejalea23@gmail.com">Email</a>
+  <a class="btn light" href="#resume">Resume</a>
 </div>
 
 <script>
@@ -662,70 +890,79 @@ const GOOGLE_FORM = {
   email: '',         // entry.123456789
   company: ''        // entry.123456789
 };
-const CAL = 'https://calendar.app.google/SZD2Dk2pazA3wje66';
 const MAIL = 'Hargiejalea23@gmail.com';
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Reveal on scroll + fill bars */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in');
-  e.target.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
-  io.unobserve(e.target);
-}), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rv, .q').forEach(el => io.observe(el));
-/* Safety net: never leave content hidden */
-setTimeout(() => document.querySelectorAll('.hero .rv').forEach(el => {
-  el.classList.add('in'); el.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
-}), 600);
-
-/* Scroll XP bar, photo parallax, achievement */
-const xp = document.getElementById('xp'), photo = document.getElementById('photo'), toast = document.getElementById('toast');
-let shown = false;
+/* Header shadow + mobile quick bar */
+const nav = document.getElementById('nav'), mbar = document.getElementById('mbar');
 function onScroll() {
-  const h = document.documentElement, max = h.scrollHeight - innerHeight;
-  const p = max > 0 ? scrollY / max : 0;
-  xp.style.width = (p * 100) + '%';
-  if (!reduce && scrollY < innerHeight * 1.2) photo.style.transform = `translateY(${scrollY * -0.08}px)`;
-  if (p > .97 && !shown) { shown = true; achieve('Explorer: you read the whole quest log'); }
+  nav.classList.toggle('scrolled', scrollY > 8);
+  mbar.classList.toggle('show', scrollY > innerHeight * 0.6);
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-function achieve(text) {
-  document.getElementById('toast-text').textContent = text;
-  toast.classList.add('show');
-  clearTimeout(achieve.t); achieve.t = setTimeout(() => toast.classList.remove('show'), 4200);
+/* Mobile menu */
+const menuBtn = document.getElementById('menu-btn'), menu = document.getElementById('mobile-menu');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.querySelector('path').setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16');
 }
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-/* Character card tilt */
-const card = document.getElementById('charcard');
-if (!reduce && matchMedia('(hover: hover)').matches) {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+/* Highlight current section in the menu */
+const links = [...document.querySelectorAll('.navlinks a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+['services', 'samples', 'experience', 'tools', 'contact', 'process', 'top'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+/* Gentle reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}), { rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* Work sample tabs (click + arrow keys) */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(t, focus) {
+  tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on);
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
   });
-  card.addEventListener('mouseleave', () => card.style.transform = '');
+  if (focus) t.focus();
+  const bar = document.querySelector('#' + t.getAttribute('aria-controls') + ' .progress i');
+  if (bar) requestAnimationFrame(() => bar.style.width = bar.dataset.w + '%');
 }
-
-/* Hotkeys: B = book, R = resume, E = email */
-addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(document.activeElement.tagName)) return;
-  const k = e.key.toLowerCase();
-  if (k === 'b') open(CAL, '_blank');
-  else if (k === 'r') { document.getElementById('resume').scrollIntoView(); setTimeout(() => document.getElementById('f-name').focus(), 500); }
-  else if (k === 'e') location.href = 'mailto:' + MAIL;
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => {
+    let n = null;
+    if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+    if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+    if (e.key === 'Home') n = tabs[0];
+    if (e.key === 'End') n = tabs[tabs.length - 1];
+    if (n) { e.preventDefault(); selectTab(n, true); }
+  });
 });
 
 /* Resume request form */
-document.getElementById('resume').addEventListener('submit', async e => {
+document.getElementById('resume-form').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = e.target, msg = document.getElementById('f-msg');
-  const el = f.elements;
+  const f = e.target, msg = document.getElementById('f-msg'), el = f.elements;
   const name = el['name'].value.trim(), email = el['email'].value.trim(), company = el['company'].value.trim();
   if (el['website'].value) return;
-  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.style.color = '#ffb4b4'; msg.textContent = 'Please enter your name and a valid email.'; return; }
-  msg.style.color = '';
+  msg.className = 'msg';
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    msg.classList.add('err'); msg.textContent = 'Please enter your name and a valid email.';
+    (name ? el['email'] : el['name']).focus(); return;
+  }
   if (GOOGLE_FORM.action) {
     const data = new FormData();
     data.append(GOOGLE_FORM.name, name);
@@ -733,43 +970,13 @@ document.getElementById('resume').addEventListener('submit', async e => {
     if (GOOGLE_FORM.company) data.append(GOOGLE_FORM.company, company);
     try { await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body: data }); } catch (_) {}
     f.reset();
-    msg.textContent = 'Request received. Check your inbox soon.';
-    achieve('Recruiter: resume requested');
+    msg.classList.add('ok'); msg.textContent = 'Thank you! I\'ll email my resume to you soon.';
   } else {
     const body = `Hi Hargie,%0D%0A%0D%0AI'd like a copy of your resume.%0D%0A%0D%0AName: ${encodeURIComponent(name)}%0D%0AEmail: ${encodeURIComponent(email)}%0D%0ACompany: ${encodeURIComponent(company)}`;
     location.href = `mailto:${MAIL}?subject=Resume%20request&body=${body}`;
-    msg.textContent = 'Opening your email app to send the request.';
+    msg.classList.add('ok'); msg.textContent = 'Opening your email app to send the request.';
   }
 });
-
-/* Floating particles */
-(function () {
-  if (reduce) return;
-  const c = document.getElementById('particles'), x = c.getContext('2d');
-  let w, h, pts;
-  function size() {
-    w = c.width = innerWidth; h = c.height = innerHeight;
-    pts = Array.from({ length: Math.min(60, Math.floor(w / 22)) }, () => ({
-      x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 2 + .8
-    }));
-  }
-  function frame() {
-    x.clearRect(0, 0, w, h);
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      x.fillStyle = 'rgba(124,77,255,.35)';
-      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
-    }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 120) { x.strokeStyle = `rgba(61,90,254,${.14 * (1 - d / 120)})`; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
-    }
-    requestAnimationFrame(frame);
-  }
-  addEventListener('resize', size); size(); frame();
-})();
 </script>
 </body>
 </html>
