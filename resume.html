@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request resume | Hargiemaestro</title>
+<meta name="description" content="Request Hargie Villanueva's resume. Leave your email and Hargie will send it to you personally.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .rz { display: grid; grid-template-columns: 1fr 460px; gap: 48px; align-items: start; }
+  .preview { padding: 30px; }
+  .preview .top { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; }
+  .preview .top img { width: 84px; height: 84px; object-fit: cover; object-position: 50% 40%; clip-path: var(--cut); }
+  .preview .top h3 { font-size: 24px; }
+  .preview .top span { color: var(--ink3); font-size: 15px; }
+  .preview h4 { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 18px 0 8px; }
+  .preview ul { list-style: none; display: grid; gap: 8px; }
+  .preview li { padding-left: 22px; position: relative; color: var(--ink2); font-size: 16px; }
+  .preview li::before { content: ''; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: var(--grad); transform: rotate(45deg); }
+  .locked { margin-top: 22px; padding: 16px 18px; display: flex; gap: 12px; align-items: center; background: rgba(61,90,254,.07); clip-path: var(--cut); color: var(--ink2); font-size: 15px; }
+  .locked svg { width: 22px; height: 22px; stroke: var(--violet); fill: none; stroke-width: 2; flex: none; }
+  .form { padding: 32px; position: sticky; top: calc(var(--navh) + 20px); }
+  .form h2 { font-size: 28px; margin-bottom: 6px; }
+  .form p { color: var(--ink2); font-size: 16px; margin-bottom: 20px; }
+  .form form { display: grid; gap: 10px; }
+  .form label { font: 600 14px var(--body); }
+  .form input { width: 100%; min-height: 52px; padding: 0 14px; font: 16px var(--body); color: var(--ink); background: #fbfbfe; border: 0; box-shadow: inset 0 0 0 1.5px var(--line); clip-path: var(--cut); transition: box-shadow .2s; }
+  .form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--blue); }
+  .form .btn { width: 100%; margin-top: 8px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .msg { min-height: 24px; font-size: 15px; }
+  .msg.err { color: var(--red); } .msg.ok { color: var(--green); }
+  .done { display: none; text-align: center; padding: 20px 0; }
+  .done.show { display: block; animation: pageIn .5s both; }
+  .done .badge { width: 72px; height: 72px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--grad); color: #fff; font-size: 34px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+  .alt { margin-top: 18px; font-size: 15px; color: var(--ink3); text-align: center; }
+  @media (max-width: 900px) { .rz { grid-template-columns: 1fr; } .form { position: static; order: -1; } }
+  @media (max-width: 600px) { .form, .preview { padding: 22px; } }
+</style>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Hargiemaestro home"><span class="hex">HM</span><span>Hargie<b>maestro</b></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="profile.html">Profile</a>
+      <a href="samples.html">Work samples</a>
+      <a href="resume.html" aria-current="page">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-primary sm nav-book" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="samples.html">Work samples</a>
+    <a href="resume.html" aria-current="page">Resume</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="phead">
+  <div class="wrap rv">
+    <div class="hud">Unlock · Resume</div>
+    <h1>Request my <span class="g">resume</span></h1>
+    <p class="sub">Leave your details and I'll email my full resume to you personally.</p>
+  </div>
+</div>
+
+<section style="padding-top:24px">
+  <div class="wrap rz">
+    <div class="preview panel rv">
+      <div class="top">
+        <img src="photo.jpg" alt="Hargie Villanueva" width="1152" height="2048">
+        <div><h3>Hargie Villanueva</h3><span>Business Development Manager &amp; Senior Paralegal · 7+ years</span></div>
+      </div>
+      <h4>What's inside</h4>
+      <ul>
+        <li>Full work history: Rodriguez Law Group, Airbnb, Manulife, PartnerHero, VXI and Alorica</li>
+        <li>Results in business development, sales, billing, collections and claims</li>
+        <li>Tools: HubSpot (certified), QuickBooks, Clio, Salesforce, Claude AI and more</li>
+        <li>Education: BS Psychology (college level)</li>
+      </ul>
+      <div class="locked"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sent personally so I know who's asking and can follow up with you.</div>
+    </div>
+
+    <div class="form panel rv d1">
+      <div id="form-wrap">
+        <h2>Send me the resume</h2>
+        <p>Takes 10 seconds.</p>
+        <form id="resume-form" novalidate>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+          <label for="f-company">Company (optional)</label>
+          <input id="f-company" name="company" autocomplete="organization">
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <div class="msg" id="f-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="done" id="done" role="status">
+        <div class="badge">✓</div>
+        <h2>Request received!</h2>
+        <p>Thanks! I'll email my resume to you soon.</p>
+        <a class="btn btn-ghost" href="samples.html">View work samples</a>
+      </div>
+      <p class="alt">Prefer to talk? <a href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hargiemaestro · Hargie Villanueva</span>
+    <span><a href="index.html">Home</a> · <a href="profile.html">Profile</a> · <a href="samples.html">Work samples</a> · <a href="contact.html">Contact</a></span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick actions">
+  <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email</a>
+  <a class="btn btn-ghost" href="contact.html">Contact</a>
+</div>
+
+<script src="app.js"></script>
+<script>
+/* Google Form setup: fill these in from your form's "Get pre-filled link".
+   Until they're filled in, the form opens an email to Hargie instead. */
+const GOOGLE_FORM = {
+  action: '',   // https://docs.google.com/forms/d/e/XXXX/formResponse
+  name: '',     // entry.123456789
+  email: '',    // entry.123456789
+  company: ''   // entry.123456789
+};
+const MAIL = 'Hargiejalea23@gmail.com';
+document.getElementById('resume-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, el = f.elements, msg = document.getElementById('f-msg');
+  const name = el['name'].value.trim(), email = el['email'].value.trim(), company = el['company'].value.trim();
+  if (el['website'].value) return;
+  msg.className = 'msg';
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    msg.classList.add('err'); msg.textContent = 'Please enter your name and a valid email.';
+    (name ? el['email'] : el['name']).focus(); return;
+  }
+  if (GOOGLE_FORM.action) {
+    const data = new FormData();
+    data.append(GOOGLE_FORM.name, name);
+    data.append(GOOGLE_FORM.email, email);
+    if (GOOGLE_FORM.company) data.append(GOOGLE_FORM.company, company);
+    try { await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body: data }); } catch (_) {}
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('done').classList.add('show');
+  } else {
+    const body = `Hi Hargie,%0D%0A%0D%0AI'd like a copy of your resume.%0D%0A%0D%0AName: ${encodeURIComponent(name)}%0D%0AEmail: ${encodeURIComponent(email)}%0D%0ACompany: ${encodeURIComponent(company)}`;
+    location.href = `mailto:${MAIL}?subject=Resume%20request&body=${body}`;
+    msg.classList.add('ok'); msg.textContent = 'Opening your email app to send the request.';
+  }
+});
+</script>
+</body>
+</html>

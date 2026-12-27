@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Hargiemaestro</title>
+<meta name="description" content="Contact Hargie Villanueva: book a call, email or call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cc { padding: 30px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .cc:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 2px var(--blue), var(--glow); }
+  .cc .ico { width: 56px; height: 56px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(61,90,254,.14), rgba(124,77,255,.14)); clip-path: var(--cut); margin-bottom: 18px; }
+  .cc .ico svg { width: 27px; height: 27px; stroke: var(--violet); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cc h3 { font-size: 23px; margin-bottom: 8px; }
+  .cc p { color: var(--ink2); font-size: 16px; margin-bottom: 22px; flex: 1; }
+  .cc .btn { width: 100%; }
+  .cc.main { background: linear-gradient(135deg, rgba(61,90,254,.92), rgba(124,77,255,.92)); }
+  .cc.main h3, .cc.main p { color: #fff; } .cc.main p { color: #e4e6ff; }
+  .cc.main .ico { background: rgba(255,255,255,.16); } .cc.main .ico svg { stroke: #fff; }
+  .cc.main .btn { background: #fff; color: var(--violet); }
+  .direct { margin-top: 28px; padding: 26px 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .direct a { display: flex; flex-direction: column; min-height: 56px; justify-content: center; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 16px; word-break: break-word; }
+  .direct small { font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .direct a:hover { color: var(--blue); }
+  .party { text-align: center; margin-top: 56px; }
+  .party h2 { margin-bottom: 10px; }
+  .party p { color: var(--ink2); }
+  @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; } .direct { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Hargiemaestro home"><span class="hex">HM</span><span>Hargie<b>maestro</b></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="profile.html">Profile</a>
+      <a href="samples.html">Work samples</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="btn btn-primary sm nav-book" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="samples.html">Work samples</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="phead">
+  <div class="wrap rv">
+    <div class="hud">Join party · Contact</div>
+    <h1>Add me to your <span class="g">team</span></h1>
+    <p class="sub">Tell me what's slowing your business down. Pick whatever is easiest for you, and I'll get back to you personally.</p>
+  </div>
+</div>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="cgrid">
+      <div class="cc main panel rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Book a call</h3>
+        <p>Pick a time that works for you on my Google Calendar.</p>
+        <a class="btn" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+      </div>
+      <div class="cc panel rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+        <h3>Email me</h3>
+        <p>Send me a note about what you need help with.</p>
+        <a class="btn btn-primary" href="mailto:Hargiejalea23@gmail.com">Email me</a>
+      </div>
+      <div class="cc panel rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Get my resume</h3>
+        <p>Leave your email and I'll send my resume to you personally.</p>
+        <a class="btn btn-primary" href="resume.html">Request resume</a>
+      </div>
+    </div>
+
+    <div class="direct panel rv">
+      <a href="mailto:Hargiejalea23@gmail.com"><small>Email</small>Hargiejalea23@gmail.com</a>
+      <a href="tel:+639171779216"><small>Phone</small>+63 917 177 9216</a>
+      <a href="https://www.linkedin.com/in/hargie-villanueva-776ab8240" target="_blank" rel="noopener"><small>LinkedIn</small>Hargie Villanueva</a>
+    </div>
+
+    <div class="party rv">
+      <h2>Based in Quezon City, Philippines</h2>
+      <p>Working remotely with teams in the US and beyond.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hargiemaestro · Hargie Villanueva</span>
+    <span><a href="index.html">Home</a> · <a href="profile.html">Profile</a> · <a href="samples.html">Work samples</a> · <a href="resume.html">Resume</a></span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick actions">
+  <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email</a>
+  <a class="btn btn-ghost" href="resume.html">Resume</a>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

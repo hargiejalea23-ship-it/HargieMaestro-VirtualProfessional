@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | Hargiemaestro</title>
+<meta name="description" content="Hargie Villanueva's services, experience and tools: business development, lead follow-up, real estate support, billing and collections, claims, legal support, AI automation and websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* character select */
+  .char { padding: 48px 0 24px; }
+  .char .wrap { display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: center; }
+  .card { padding: 18px; }
+  .card .portrait { position: relative; aspect-ratio: 4/4.4; overflow: hidden; clip-path: var(--cut); background: linear-gradient(160deg, #cfd6f6, #e6e1fb); }
+  .card .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .card .plate { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(16,19,42,.82)); color: #fff; display: flex; justify-content: space-between; align-items: end; }
+  .plate small { display: block; font: 600 11px var(--mono); letter-spacing: .14em; color: #b9c2ff; text-transform: uppercase; }
+  .plate strong { font: 700 22px var(--head); }
+  .plate .lvl { text-align: center; font: 700 30px/1 var(--head); }
+  .plate .lvl small { color: #b9c2ff; }
+  .online { position: absolute; top: 12px; left: 12px; display: inline-flex; gap: 8px; align-items: center; background: rgba(246,247,253,.92); padding: 6px 12px; font: 600 12px var(--mono); letter-spacing: .1em; clip-path: var(--cut); }
+  .online i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(18,161,95,.2); }
+  .stats { display: grid; gap: 12px; margin-top: 16px; }
+  .stat .k { display: flex; justify-content: space-between; font: 600 13px var(--mono); color: var(--ink2); letter-spacing: .04em; margin-bottom: 6px; }
+  .stat .k b { color: var(--ink); }
+  .bar { height: 8px; background: var(--bg2); clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width 1.3s cubic-bezier(.2,.8,.2,1) .2s; }
+  .intro h1 { font-size: clamp(38px, 5vw, 60px); margin-bottom: 18px; }
+  .intro p { font-size: 18.5px; color: var(--ink2); max-width: 600px; margin-bottom: 28px; }
+  .ctas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 640px; }
+  .meta { margin-top: 20px; font-size: 15px; color: var(--ink3); display: flex; gap: 8px 22px; flex-wrap: wrap; }
+  .meta a { color: var(--ink2); font-weight: 600; }
+
+  /* abilities */
+  .abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ab { padding: 28px; position: relative; transition: transform .25s, box-shadow .25s; }
+  .ab:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 2px var(--blue), var(--glow); }
+  .ab .key { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; display: grid; place-items: center; font: 700 14px var(--mono); color: var(--ink3); box-shadow: inset 0 0 0 1.5px var(--line); clip-path: var(--cut); }
+  .ab .ico { width: 50px; height: 50px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(61,90,254,.14), rgba(124,77,255,.14)); clip-path: var(--cut); margin-bottom: 16px; }
+  .ab .ico svg { width: 25px; height: 25px; stroke: var(--violet); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ab h3 { margin-bottom: 8px; }
+  .ab p { color: var(--ink2); font-size: 16px; margin-bottom: 12px; }
+  .ab ul { list-style: none; display: grid; gap: 7px; }
+  .ab li { padding-left: 20px; position: relative; font-size: 15.5px; color: var(--ink2); }
+  .ab li::before { content: ''; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: var(--grad); transform: rotate(45deg); }
+  .ab.feat { grid-column: span 2; background: linear-gradient(135deg, rgba(61,90,254,.92), rgba(124,77,255,.92)); }
+  .ab.feat h3, .ab.feat p, .ab.feat li { color: #fff; }
+  .ab.feat p, .ab.feat li { color: #e4e6ff; }
+  .ab.feat li::before { background: #fff; }
+  .ab.feat .ico { background: rgba(255,255,255,.16); }
+  .ab.feat .ico svg { stroke: #fff; }
+  .ab.feat .key { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+  .ab.feat ul, .ab.wide ul { grid-template-columns: 1fr 1fr; }
+  .ab.wide { grid-column: span 2; }
+  .tagline { display: inline-block; font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; margin-bottom: 14px; background: rgba(255,255,255,.18); color: #fff; clip-path: var(--cut); }
+  .tagline.new { background: rgba(0,184,217,.14); color: #00809a; }
+  .tagline.alt { background: var(--grad); color: #fff; }
+  .ab.second { box-shadow: inset 0 0 0 2px rgba(124,77,255,.45), var(--shadow); }
+  .price-note { margin-top: 26px; padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .price-note strong { font-family: var(--head); font-size: 19px; }
+
+  /* quest log */
+  .quests { display: grid; gap: 16px; position: relative; }
+  .q { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 28px; }
+  .q .when { font: 700 15px var(--mono); color: var(--blue); }
+  .q .org { color: var(--ink3); font-size: 15px; margin-top: 4px; }
+  .q h3 { margin-bottom: 10px; }
+  .q .flag { display: inline-block; vertical-align: middle; margin-left: 8px; font: 700 11px var(--mono); letter-spacing: .12em; color: #fff; background: var(--grad); padding: 4px 8px; clip-path: var(--cut); }
+  .q ul { padding-left: 20px; display: grid; gap: 6px; color: var(--ink2); font-size: 16px; }
+  .rewards { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .rw { font: 600 13px var(--mono); padding: 5px 10px; color: var(--green); background: rgba(18,161,95,.1); clip-path: var(--cut); }
+  details.more { margin-top: 16px; }
+  details.more summary { list-style: none; cursor: pointer; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary svg { transition: transform .2s; }
+  details.more[open] summary svg { transform: rotate(180deg); }
+  details.more .quests { margin-top: 16px; }
+  .edu { margin-top: 22px; color: var(--ink2); font-size: 16px; }
+
+  /* inventory */
+  .inv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .item { padding: 18px 20px; position: relative; border-left: 4px solid var(--ink3); display: flex; align-items: center; gap: 16px; transition: transform .25s; }
+  .item:hover { transform: translateY(-3px); }
+  .logo-tile { width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px var(--line); clip-path: var(--cut); }
+  .logo-tile img { width: 28px; height: 28px; object-fit: contain; }
+  .kit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+  .kit-label { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-right: 6px; }
+  .mini-tool { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: 14.5px; font-weight: 500; color: var(--ink2); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); clip-path: var(--cut); }
+  .mini-tool img { width: 18px; height: 18px; }
+  .mini-tool svg { fill: none; stroke: var(--violet); stroke-width: 2.2; stroke-linecap: round; }
+  .item .rar { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .item h4 { font-size: 19px; }
+  .item p { color: var(--ink2); font-size: 14.5px; }
+  .item.leg { border-color: var(--gold); } .item.leg .rar { color: var(--gold); }
+  .item.epic { border-color: var(--violet); } .item.epic .rar { color: var(--violet); }
+  .item.rare { border-color: var(--blue); } .item.rare .rar { color: var(--blue); }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { padding: 28px; }
+  .step .n { font: 700 40px/1 var(--head); margin-bottom: 12px; }
+  .step p { color: var(--ink2); font-size: 16px; margin-top: 6px; }
+
+  @media (max-width: 1000px) {
+    .char .wrap { grid-template-columns: 320px 1fr; gap: 32px; }
+    .abilities { grid-template-columns: 1fr 1fr; }
+    .ab.wide { grid-column: auto; }
+    .ab.wide ul { grid-template-columns: 1fr; }
+    .inv { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .char .wrap { grid-template-columns: 1fr; }
+    .card { max-width: 400px; width: 100%; margin: 0 auto; }
+    .steps { grid-template-columns: 1fr; }
+    .q { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media (max-width: 640px) {
+    .ctas { grid-template-columns: 1fr; }
+    .abilities, .inv { grid-template-columns: 1fr; }
+    .ab.feat, .ab.wide { grid-column: auto; }
+    .ab.feat ul, .ab.wide ul { grid-template-columns: 1fr; }
+    .price-note .btn { width: 100%; }
+  }
+</style>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Hargiemaestro home"><span class="hex">HM</span><span>Hargie<b>maestro</b></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="profile.html" aria-current="page">Profile</a>
+      <a href="samples.html">Work samples</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-primary sm nav-book" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="profile.html" aria-current="page">Profile</a>
+    <a href="samples.html">Work samples</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- CHARACTER SELECT -->
+<section class="char">
+  <div class="wrap">
+    <div class="card panel rv">
+      <div class="portrait">
+        <span class="online"><i></i>ONLINE</span>
+        <img src="photo.jpg" alt="Hargie Villanueva smiling, in a white shirt" width="1152" height="2048">
+        <div class="plate">
+          <div><small>Class · Business Development</small><strong>Hargie Villanueva</strong></div>
+          <div class="lvl"><small>LVL</small><br>7</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">Leads / day <b>40+</b></div><div class="bar"><i data-w="80"></i></div></div>
+        <div class="stat"><div class="k">Calls / day <b>80–100</b></div><div class="bar"><i data-w="95"></i></div></div>
+        <div class="stat"><div class="k">Quality score <b>90%</b></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="stat"><div class="k">Collected / day <b>~$10K</b></div><div class="bar"><i data-w="85"></i></div></div>
+      </div>
+    </div>
+
+    <div class="intro rv d1">
+      <div class="hud">Character profile</div>
+      <h1>Your next <span class="g">power-up</span> for business.</h1>
+      <p>I'm Hargie, a virtual professional with 7+ years of experience, including 3 years with a Los Angeles law firm. My specialty is business development: I follow up your leads, close sales and build the systems that help your business grow. Legal support is my second specialty, and I also handle real estate support, invoices and collections, claims and AI automation.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="resume.html">Get resume</a>
+      </div>
+      <div class="meta"><span>Quezon City, Philippines · Remote</span><span>HubSpot &amp; Claude AI certified</span><a href="https://www.linkedin.com/in/hargie-villanueva-776ab8240" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABILITIES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="hud">Abilities · Services</div>
+      <h2>What I can take off your plate</h2>
+      <p class="sub">Seven skills, all tested in real work. Business development is my main specialty and legal support is my second, backed by experience in real estate support, billing, collections and claims.</p>
+    </div>
+    <div class="abilities">
+      <article class="ab feat panel rv">
+        <span class="key">Q</span>
+        <span class="tagline">Main specialty</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Business development</h3>
+        <p>I help your business grow: more leads followed up, more calls closed and a sales process that runs smoothly. I ran business development for a Los Angeles law firm and I run my own business too.</p>
+        <ul>
+          <li>Lead follow-up, 40+ leads a day, from first call to signed client</li>
+          <li>Sales calls, 80–100 a day, meeting daily quotas</li>
+          <li>CRM pipelines with lead scoring and routing</li>
+          <li>Client onboarding and follow-up that keeps deals moving</li>
+        </ul>
+      </article>
+      <article class="ab second panel rv d1">
+        <span class="key">W</span>
+        <span class="tagline alt">Second specialty</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
+        <h3>Legal support</h3>
+        <p>Three years as senior paralegal for a Los Angeles law firm. I know case work and think logically, so details don't slip.</p>
+        <ul><li>Confidential screening of divorce, custody and real estate dispute calls</li><li>New client documents, 3+ a day</li><li>Case management in Clio</li><li>Calendars for the CEO and 15 staff</li></ul>
+      </article>
+      <article class="ab panel rv">
+        <span class="key">E</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
+        <h3>Real estate support</h3>
+        <p>Your back office for deals, so agents can stay in the field.</p>
+        <ul><li>Buyer and seller lead follow-up</li><li>Listing and transaction paperwork</li><li>Property dispute calls handled with care</li></ul>
+      </article>
+      <article class="ab panel rv d1">
+        <span class="key">R</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
+        <h3>Billing &amp; collections</h3>
+        <p>Invoices out on time and payments in, without awkward chasing.</p>
+        <ul><li>20+ invoices a day</li><li>~$10K a day collected</li><li>Automatic payment reminders</li></ul>
+      </article>
+      <article class="ab panel rv d2">
+        <span class="key">D</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+        <h3>Claims handling</h3>
+        <p>Claims managed from first contact to close, like I did at Airbnb.</p>
+        <ul><li>About 20 claims a day</li><li>Refunds and discounts worked out</li><li>Cases sent to the right team</li></ul>
+      </article>
+      <article class="ab panel rv">
+        <span class="key">F</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+        <h3>AI automation &amp; CRM</h3>
+        <p>Systems that do the repetitive work for you.</p>
+        <ul><li>AI intake and admin workflows</li><li>HubSpot setup, scoring and routing</li><li>Automatic follow-ups</li></ul>
+      </article>
+      <article class="ab wide panel rv d1">
+        <span class="key">G</span>
+        <span class="tagline new">New</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M2 8h20"/></svg></div>
+        <h3>Websites &amp; landing pages</h3>
+        <p>A clean, mobile-friendly page that gets you booked calls. I built this site.</p>
+        <ul><li>Booking and contact links</li><li>Lead and request forms</li><li>Looks great on phones</li><li>Currently studying UI/UX design</li></ul>
+      </article>
+    </div>
+    <div class="price-note panel rv">
+      <span><strong>No fixed price list.</strong> Every business is different, so let's talk about yours.</span>
+      <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call to discuss</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUEST LOG -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="hud">Quest log · Experience</div>
+      <h2>7+ years of completed quests</h2>
+      <p class="sub">Sales, billing, collections, claims and legal support for teams in the US and the Philippines.</p>
+    </div>
+    <div class="quests">
+      <article class="q panel rv">
+        <div><div class="when">2023 – 2026</div><div class="org">Rodriguez Law Group, Inc.<br>Los Angeles, CA · Remote</div></div>
+        <div>
+          <h3>Business Development Manager &amp; Senior Paralegal <span class="flag">MAIN QUEST</span></h3>
+          <ul>
+            <li>Managed 40+ leads a day, from first call to signed client</li>
+            <li>Created 20+ invoices and recorded 20–30 accounting entries a day</li>
+            <li>Collected about $10,000 a day in client payments and automated fee reminders</li>
+            <li>Wrote a daily payment report: which clients paid, how much, and updated records</li>
+            <li>Launched an AI intake and admin workflow that cut manual work</li>
+            <li>Managed calendars for the CEO and 15 staff</li>
+          </ul>
+          <div class="rewards"><span class="rw">+40 leads/day</span><span class="rw">+$10K/day collected</span><span class="rw">AI workflow unlocked</span></div>
+        </div>
+      </article>
+      <article class="q panel rv">
+        <div><div class="when">2023 – 2025</div><div class="org">Arter McGee<br>Freelance · Remote</div></div>
+        <div>
+          <h3>Virtual Assistant &amp; CRM Specialist</h3>
+          <ul>
+            <li>Set up HubSpot CRM and built lead workflows with scoring and routing rules</li>
+            <li>Cleaned customer data and connected email, sales tools and web forms</li>
+            <li>Edited social media posts every day and sent them to clients for approval</li>
+          </ul>
+        </div>
+      </article>
+      <article class="q panel rv">
+        <div><div class="when">2022 – 2023</div><div class="org">PartnerHero<br>Hybrid</div></div>
+        <div>
+          <h3>Technical HubSpot Support</h3>
+          <ul>
+            <li>Resolved customers' technical issues in HubSpot: phone, SMS, email and admin problems</li>
+            <li>Handled 20 phone, chat and email conversations a day with a 90% quality score</li>
+          </ul>
+          <div class="rewards"><span class="rw">90% quality score</span></div>
+        </div>
+      </article>
+    </div>
+    <details class="more">
+      <summary class="btn btn-ghost">See all quests (4 more) <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="quests">
+        <article class="q panel">
+          <div><div class="when">2022 – 2023</div><div class="org">Airbnb</div></div>
+          <div>
+            <h3>Claims Specialist &amp; Customer Service Representative</h3>
+            <ul>
+              <li>Resolved about 20 claims a day, from first contact to close</li>
+              <li>Handled 10–15 more customer service calls a day, plus emails and chats</li>
+              <li>Processed refunds and worked out discounts</li>
+              <li>Routed Spanish-language and special cases to the right team</li>
+            </ul>
+          </div>
+        </article>
+        <article class="q panel">
+          <div><div class="when">2021 – 2022</div><div class="org">VXI Global Solutions</div></div>
+          <div>
+            <h3>Sales Specialist</h3>
+            <ul>
+              <li>Answered 80–100 calls a day and met a daily sales quota</li>
+              <li>Set up AT&amp;T phones and fixed SIM card and phone issues</li>
+              <li>Used what I learned on each call to upsell products and add new lines</li>
+            </ul>
+          </div>
+        </article>
+        <article class="q panel">
+          <div><div class="when">2020 – 2021</div><div class="org">Manulife<br>Hybrid</div></div>
+          <div><h3>Customer Service Representative</h3><ul><li>Answered 40–60 calls and 60–80 emails a day; replied to chats within 60 seconds</li></ul></div>
+        </article>
+        <article class="q panel">
+          <div><div class="when">2018 – 2022</div><div class="org">Alorica<br>First job</div></div>
+          <div>
+            <h3>Collections Specialist</h3>
+            <ul>
+              <li>Worked 20 accounts a day, following collection rules, and met a $160,000 monthly goal</li>
+              <li>Made collection calls and persuaded customers to pay their second-chance credit cards, where higher fees make payments harder to collect</li>
+            </ul>
+            <div class="rewards"><span class="rw">$160K monthly goal met</span></div>
+          </div>
+        </article>
+      </div>
+    </details>
+    <p class="edu">Education: BS Psychology (college level), Dr. Carlos S. Lanting College, 2019–2023.</p>
+  </div>
+</section>
+
+<!-- INVENTORY -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="hud">Inventory · Tools</div>
+      <h2>Equipped and ready</h2>
+      <p class="sub">Already using one of these? I can start without a long learning curve.</p>
+    </div>
+    <div class="inv">
+      <div class="item leg panel rv"><span class="logo-tile"><img src="https://cdn.simpleicons.org/hubspot" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Legendary · Certified 2023–24</div><h4>HubSpot</h4><p>CRM, pipelines, automation</p></div></div>
+      <div class="item leg panel rv d1"><span class="logo-tile"><img src="https://cdn.simpleicons.org/claude" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Legendary · Certified 2025–26</div><h4>Claude AI</h4><p>AI workflows and automation</p></div></div>
+      <div class="item epic panel rv d2"><span class="logo-tile"><img src="https://cdn.simpleicons.org/quickbooks" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Epic</div><h4>QuickBooks</h4><p>Invoicing and accounting</p></div></div>
+      <div class="item rare panel rv"><span class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=clio.com&amp;sz=128" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Rare</div><h4>Clio</h4><p>Legal case management</p></div></div>
+      <div class="item rare panel rv d1"><span class="logo-tile"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg" alt="" width="34" height="24" loading="lazy" style="width:34px;height:auto"></span><div><div class="rar">Rare</div><h4>Salesforce</h4><p>CRM</p></div></div>
+      <div class="item rare panel rv d2"><span class="logo-tile"><img src="https://cdn.simpleicons.org/google" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Rare</div><h4>Google Workspace</h4><p>Email, docs, calendar</p></div></div>
+      <div class="item panel rv"><span class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=monday.com&amp;sz=128" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Common</div><h4>Monday.com</h4><p>Projects</p></div></div>
+      <div class="item panel rv d1"><span class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=canva.com&amp;sz=128" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Common</div><h4>Canva</h4><p>Design</p></div></div>
+      <div class="item panel rv d2"><span class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=hubstaff.com&amp;sz=128" alt="" width="28" height="28" loading="lazy"></span><div><div class="rar">Common</div><h4>Hubstaff</h4><p>Time tracking</p></div></div>
+    </div>
+    <div class="kit rv">
+      <span class="kit-label">Also in my kit</span>
+      <span class="mini-tool"><img src="https://cdn.simpleicons.org/googlesheets" alt="" width="18" height="18" loading="lazy">Google Sheets</span>
+      <span class="mini-tool"><img src="https://cdn.simpleicons.org/googlechat" alt="" width="18" height="18" loading="lazy">Google Chat</span>
+      <span class="mini-tool"><img src="https://cdn.simpleicons.org/gmail" alt="" width="18" height="18" loading="lazy">Gmail</span>
+      <span class="mini-tool"><img src="https://cdn.simpleicons.org/googledocs" alt="" width="18" height="18" loading="lazy">Google Docs</span>
+      <span class="mini-tool"><img src="https://cdn.simpleicons.org/googledrive" alt="" width="18" height="18" loading="lazy">Google Drive</span>
+      <span class="mini-tool"><img src="https://cdn.simpleicons.org/googlecalendar" alt="" width="18" height="18" loading="lazy">Google Calendar</span>
+      <span class="mini-tool"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Internet research</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="hud">How it works</div>
+      <h2>Three steps to start</h2>
+    </div>
+    <div class="steps">
+      <div class="step panel rv"><div class="n g">01</div><h3>Book a call</h3><p>Pick a time on my calendar and tell me what's slowing your business down.</p></div>
+      <div class="step panel rv d1"><div class="n g">02</div><h3>Get a plan</h3><p>I'll tell you honestly which tasks I can take off your plate and how.</p></div>
+      <div class="step panel rv d2"><div class="n g">03</div><h3>We get to work</h3><p>I set up the tools, learn your process and start handling the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band panel rv">
+      <div><h3>Want to see my work first?</h3><p>Invoices, collections trackers, reminders and more.</p></div>
+      <div class="btns">
+        <a class="btn btn-primary" href="samples.html">View work samples</a>
+        <a class="btn btn-ghost" href="contact.html">Contact me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hargiemaestro · Hargie Villanueva</span>
+    <span><a href="index.html">Home</a> · <a href="samples.html">Work samples</a> · <a href="resume.html">Resume</a> · <a href="contact.html">Contact</a></span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick actions">
+  <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email</a>
+  <a class="btn btn-ghost" href="resume.html">Resume</a>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

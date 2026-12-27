@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work samples | Hargiemaestro</title>
+<meta name="description" content="Work samples from Hargie Villanueva: invoices, collections tracker, payment reminders, lead pipeline, client summary and websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .tab { min-height: 50px; padding: 0 20px; border: 0; cursor: pointer; font: 600 15px var(--head); letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); background: var(--panel-solid); box-shadow: inset 0 0 0 1.5px var(--line); clip-path: var(--cut); transition: all .2s; }
+  .tab:hover { color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .tab[aria-selected="true"] { color: #fff; background: var(--grad); box-shadow: none; }
+  .sp { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; padding: 40px; animation: swap .4s ease both; }
+  .sp[hidden] { display: none; }
+  @keyframes swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .why h3 { font-size: 26px; margin-bottom: 12px; }
+  .why p { color: var(--ink2); margin-bottom: 18px; }
+  .why ul { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; }
+  .why li { padding-left: 22px; position: relative; color: var(--ink2); font-size: 16px; }
+  .why li::before { content: ''; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: var(--grad); transform: rotate(45deg); }
+  .disclaimer { display: inline-block; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); background: var(--bg2); padding: 6px 12px; clip-path: var(--cut); }
+
+  .doc { background: #fbfbfe; box-shadow: inset 0 0 0 1px var(--line), var(--shadow); clip-path: var(--cut); font-size: 15px; overflow: hidden; }
+  .doc-pad { padding: 28px; }
+  .muted { color: var(--ink3); }
+  .chip { display: inline-block; font: 600 12.5px var(--body); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip.ok { color: var(--green); background: rgba(18,161,95,.12); }
+  .chip.warn { color: #9a6700; background: rgba(224,155,0,.15); }
+  .chip.bad { color: var(--red); background: rgba(214,58,74,.12); }
+  .chip.info { color: var(--blue); background: rgba(61,90,254,.1); }
+
+  .inv-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .inv-top h4 { font-size: 28px; letter-spacing: .04em; }
+  .inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; font-size: 14.5px; }
+  .inv-parties small { display: block; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); padding: 10px 8px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .totals { margin-left: auto; width: min(280px, 100%); margin-top: 14px; }
+  .totals div { display: flex; justify-content: space-between; padding: 6px 8px; }
+  .totals .due { background: rgba(61,90,254,.08); font-weight: 700; color: var(--blue); font-size: 17px; padding: 12px; margin-top: 6px; clip-path: var(--cut); }
+  .inv-foot { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  .col-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; padding: 22px 24px; border-bottom: 1px solid var(--line); background: #f1f3fb; }
+  .col-head h4 { font-size: 19px; }
+  .progress { height: 10px; background: var(--bg2); margin-top: 10px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--cyan)); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-scroll table { min-width: 560px; }
+  .table-scroll td, .table-scroll th { padding-left: 16px; padding-right: 16px; }
+
+  .mail-head { padding: 18px 24px; border-bottom: 1px solid var(--line); background: #f1f3fb; font-size: 14.5px; display: grid; gap: 4px; }
+  .mail-body { padding: 24px; font-size: 15.5px; color: var(--ink2); display: grid; gap: 12px; }
+  .paybtn { display: inline-block; width: max-content; background: var(--grad); color: #fff; padding: 10px 18px; font-weight: 600; clip-path: var(--cut); }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 24px 24px; border-top: 1px solid var(--line); }
+  .flow div { background: #f1f3fb; padding: 12px; font-size: 13.5px; color: var(--ink2); clip-path: var(--cut); }
+  .flow b { display: block; color: var(--ink); font-size: 14px; }
+
+  .pipe { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 12px; padding: 18px; background: #f1f3fb; overflow-x: auto; }
+  .pcol h5 { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink3); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .pcard { background: #fff; box-shadow: inset 0 0 0 1px var(--line); padding: 12px; margin-bottom: 10px; font-size: 14px; clip-path: var(--cut); }
+  .pcard b { display: block; color: var(--ink); font-size: 14.5px; }
+  .pcard span { color: var(--ink3); font-size: 13px; }
+  .pcard .chip { margin-top: 8px; }
+  .pipe-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 18px; font-size: 14px; color: var(--ink2); border-top: 1px solid var(--line); }
+
+  .brief dl { display: grid; grid-template-columns: 120px 1fr; }
+  .brief dt, .brief dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .brief dt { font: 600 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); padding-top: 17px; }
+  .brief dl > :nth-last-child(-n+2) { border-bottom: 0; }
+  .brief .urg { color: var(--red); font-weight: 600; }
+
+  .site-mock { padding: 18px; background: #f1f3fb; }
+  .browser { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); overflow: hidden; clip-path: var(--cut); }
+  .browser .bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #f6f7fd; }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #cdd3e8; }
+  .browser .bar span { margin-left: 10px; flex: 1; font-size: 12px; color: var(--ink3); background: #eceff8; padding: 4px 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .browser .scr { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; padding: 0 0 0 22px; min-height: 230px; }
+  .browser .scr b { display: block; font: 700 22px/1.05 var(--head); margin: 22px 0 14px; }
+  .mini { width: 110px; height: 26px; background: var(--grad); clip-path: var(--cut); margin-bottom: 22px; }
+  .browser .scr img { height: 230px; width: auto; justify-self: center; }
+  .feat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 14px; }
+  .feat-list div { font-size: 14px; color: var(--ink2); background: #fff; box-shadow: inset 0 0 0 1px var(--line); padding: 10px 12px; clip-path: var(--cut); }
+
+  .rep-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .rep-sum div { background: #f1f3fb; padding: 12px 14px; clip-path: var(--cut); }
+  .rep-sum small { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+  .rep-sum b { font: 700 24px var(--head); }
+  @media (max-width: 1100px) { .sp { grid-template-columns: 1fr; padding: 28px; gap: 26px; } }
+  @media (max-width: 640px) {
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+    .tab { padding: 0 8px; font-size: 13.5px; }
+    .sp { padding: 20px; }
+    .doc-pad { padding: 18px; }
+    .inv-parties, .flow, .feat-list, .rep-sum { grid-template-columns: 1fr; }
+    .tab:last-child:nth-child(odd) { grid-column: span 2; }
+    .pipe { grid-template-columns: repeat(4, 160px); }
+    .browser .scr { grid-template-columns: 1fr; padding: 0 18px; }
+    .browser .scr img { display: none; }
+    .brief dl { grid-template-columns: 1fr; }
+    .brief dt { border-bottom: 0; padding-bottom: 0; }
+  }
+</style>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Hargiemaestro home"><span class="hex">HM</span><span>Hargie<b>maestro</b></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="profile.html">Profile</a>
+      <a href="samples.html" aria-current="page">Work samples</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-primary sm nav-book" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="samples.html" aria-current="page">Work samples</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="phead">
+  <div class="wrap rv">
+    <div class="hud">Loot · Work samples</div>
+    <h1>See how I <span class="g">work</span></h1>
+    <p class="sub">Examples of what I create for clients every day. Names and amounts are made up to protect client privacy. The format is the one I use.</p>
+  </div>
+</div>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="tabs rv" role="tablist" aria-label="Work samples">
+      <button class="tab" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="true">Invoice</button>
+      <button class="tab" role="tab" id="t-col" aria-controls="p-col" aria-selected="false" tabindex="-1">Collections</button>
+      <button class="tab" role="tab" id="t-rep" aria-controls="p-rep" aria-selected="false" tabindex="-1">Payment report</button>
+      <button class="tab" role="tab" id="t-mail" aria-controls="p-mail" aria-selected="false" tabindex="-1">Payment reminder</button>
+      <button class="tab" role="tab" id="t-pipe" aria-controls="p-pipe" aria-selected="false" tabindex="-1">Lead pipeline</button>
+      <button class="tab" role="tab" id="t-brief" aria-controls="p-brief" aria-selected="false" tabindex="-1">Client summary</button>
+      <button class="tab" role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Website</button>
+    </div>
+
+    <div class="panel rv">
+    <!-- Invoice -->
+    <div class="sp" role="tabpanel" id="p-inv" aria-labelledby="t-inv" tabindex="0">
+      <div class="why">
+        <h3>Clear invoices that get paid</h3>
+        <p>Clients pay faster when an invoice is easy to read. I create 20+ a day and record each one in your books.</p>
+        <ul><li>Itemized services and fees</li><li>Clear due date and payment terms</li><li>Reminder scheduled as soon as it's sent</li></ul>
+        <span class="disclaimer">Sample · names and amounts made up</span>
+      </div>
+      <div class="doc"><div class="doc-pad">
+        <div class="inv-top">
+          <div><h4 class="g">INVOICE</h4><div class="muted">#INV-1042</div></div>
+          <div style="text-align:right"><span class="chip info">Sent · reminder scheduled</span><div class="muted" style="margin-top:6px;font-size:14px">Issued Mar 3 · Due Mar 18</div></div>
+        </div>
+        <div class="inv-parties">
+          <div><small>From</small><b>Bayside Realty Group</b><br><span class="muted">Sample business</span></div>
+          <div><small>Bill to</small><b>Jordan Lee</b><br><span class="muted">Sample client</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Initial consultation</td><td class="num">1</td><td class="num">$250.00</td><td class="num">$250.00</td></tr>
+            <tr><td>Document preparation</td><td class="num">3 hrs</td><td class="num">$150.00</td><td class="num">$450.00</td></tr>
+            <tr><td>Filing fee</td><td class="num">1</td><td class="num">$85.00</td><td class="num">$85.00</td></tr>
+          </tbody>
+        </table>
+        <div class="totals">
+          <div><span class="muted">Subtotal</span><span>$785.00</span></div>
+          <div><span class="muted">Paid</span><span>$0.00</span></div>
+          <div class="due"><span>Balance due</span><span>$785.00</span></div>
+        </div>
+        <div class="inv-foot"><span>Terms: Net 15</span><span>Pay by card or bank transfer</span></div>
+      </div></div>
+    </div>
+
+    <!-- Collections -->
+    <div class="sp" role="tabpanel" id="p-col" aria-labelledby="t-col" tabindex="0" hidden>
+      <div class="why">
+        <h3>Collections tracked, nothing forgotten</h3>
+        <p>I collected about $10,000 a day for a law firm and met a $160,000 monthly goal in collections. A simple tracker shows who owes what and the next step for each account.</p>
+        <ul><li>Every account has a next step and a date</li><li>Polite, consistent follow-up</li><li>Weekly progress against your goal</li></ul>
+        <span class="disclaimer">Sample · names and amounts made up</span>
+      </div>
+      <div class="doc">
+        <div class="col-head">
+          <div><h4>Collections · this week</h4><span class="muted" style="font-size:14px">5 open accounts</span></div>
+          <div style="flex:1;min-width:200px;max-width:280px">
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span class="muted">Collected</span><b>$9,450 of $12,000</b></div>
+            <div class="progress"><i data-w="79"></i></div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Account</th><th class="num">Amount due</th><th>Days late</th><th>Next step</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Jordan Lee</b></td><td class="num">$785</td><td>Not due</td><td>Reminder Mar 15</td><td><span class="chip info">Scheduled</span></td></tr>
+              <tr><td><b>Kim Alvarez</b></td><td class="num">$1,200</td><td>5</td><td>Call today</td><td><span class="chip warn">Follow up</span></td></tr>
+              <tr><td><b>Sam Patel</b></td><td class="num">$640</td><td>12</td><td>Payment plan sent</td><td><span class="chip warn">Plan offered</span></td></tr>
+              <tr><td><b>Dana Cruz</b></td><td class="num">$2,350</td><td>31</td><td>Escalate to owner</td><td><span class="chip bad">Overdue</span></td></tr>
+              <tr><td><b>Chris Moore</b></td><td class="num">$980</td><td>&mdash;</td><td>Receipt sent</td><td><span class="chip ok">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily payment report -->
+    <div class="sp" role="tabpanel" id="p-rep" aria-labelledby="t-rep" tabindex="0" hidden>
+      <div class="why">
+        <h3>Daily payment reports for a law firm</h3>
+        <p>Every day I wrote a report in Google Docs showing which clients paid, how much they paid and the method, then updated the firm's records to match.</p>
+        <ul><li>Clear daily total for the owner</li><li>Every payment matched to a client and case</li><li>Upcoming payments flagged</li></ul>
+        <span class="disclaimer">Sample · names and amounts made up</span>
+      </div>
+      <div class="doc"><div class="doc-pad">
+        <div class="inv-top">
+          <div><h4 style="font-size:22px">Daily Payments Report</h4><div class="muted">Thursday, March 14 · Sample law firm</div></div>
+          <span class="chip ok" style="align-self:start">Records updated</span>
+        </div>
+        <div class="rep-sum">
+          <div><small>Clients paid</small><b>6</b></div>
+          <div><small>Total collected</small><b class="g">$9,850</b></div>
+          <div><small>Payment plans due tomorrow</small><b>2</b></div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Client</th><th>Case type</th><th class="num">Amount</th><th>Method</th></tr></thead>
+            <tbody>
+              <tr><td><b>Maria S.</b></td><td>Property dispute</td><td class="num">$1,500</td><td>Card</td></tr>
+              <tr><td><b>J. Torres</b></td><td>Child custody</td><td class="num">$2,000</td><td>Bank transfer</td></tr>
+              <tr><td><b>A. Nguyen</b></td><td>Divorce</td><td class="num">$1,250</td><td>Card</td></tr>
+              <tr><td><b>R. Bell</b></td><td>Consultation</td><td class="num">$350</td><td>Card</td></tr>
+              <tr><td><b>K. Ito</b></td><td>Divorce</td><td class="num">$3,000</td><td>Bank transfer</td></tr>
+              <tr><td><b>D. Park</b></td><td>Property dispute</td><td class="num">$1,750</td><td>Card</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="inv-foot"><span>Notes: reminders sent for 2 payment plans due tomorrow</span><span>Prepared by Hargie</span></div>
+      </div></div>
+    </div>
+    <!-- Reminder -->
+    <div class="sp" role="tabpanel" id="p-mail" aria-labelledby="t-mail" tabindex="0" hidden>
+      <div class="why">
+        <h3>Friendly reminders that run on their own</h3>
+        <p>I set up automatic fee reminders, so clients are nudged politely and nobody has to chase them by hand.</p>
+        <ul><li>Friendly tone that keeps the relationship</li><li>One click to pay</li><li>Sent automatically on a set schedule</li></ul>
+        <span class="disclaimer">Sample · names and amounts made up</span>
+      </div>
+      <div class="doc">
+        <div class="mail-head">
+          <div><span class="muted">To:</span> <b>Jordan Lee</b></div>
+          <div><span class="muted">Subject:</span> <b>Friendly reminder: Invoice #INV-1042 is due Friday</b></div>
+        </div>
+        <div class="mail-body">
+          <p>Hi Jordan,</p>
+          <p>I hope your week is going well. This is a friendly reminder that invoice <b>#INV-1042</b> for <b>$785.00</b> is due this Friday, March 18.</p>
+          <p>You can pay securely online with the button below. If you've already paid, thank you, and please ignore this message.</p>
+          <span class="paybtn">Pay invoice</span>
+          <p>Questions? Just reply to this email.</p>
+          <p>Best regards,<br>Bayside Realty Group</p>
+        </div>
+        <div class="flow" aria-label="Reminder schedule">
+          <div><b>3 days before</b>Friendly reminder</div>
+          <div><b>On the due date</b>Due today notice</div>
+          <div><b>7 days after</b>Follow-up and phone call</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="sp" role="tabpanel" id="p-pipe" aria-labelledby="t-pipe" tabindex="0" hidden>
+      <div class="why">
+        <h3>Leads move forward, not forgotten</h3>
+        <p>I handled 40+ leads a day and set up HubSpot pipelines with scoring and routing. You always see where each lead stands.</p>
+        <ul><li>Every lead contacted fast</li><li>Clear stages from new lead to signed client</li><li>Hot leads flagged for you right away</li></ul>
+        <span class="disclaimer">Sample · names made up</span>
+      </div>
+      <div class="doc">
+        <div class="pipe">
+          <div class="pcol"><h5>New <span>3</span></h5>
+            <div class="pcard"><b>Ana Reyes</b><span>Website form · Buyer</span><br><span class="chip bad">Hot lead</span></div>
+            <div class="pcard"><b>Mark Tan</b><span>Referral · Seller</span></div>
+            <div class="pcard"><b>Liza Gomez</b><span>Facebook ad · Buyer</span></div>
+          </div>
+          <div class="pcol"><h5>Contacted <span>2</span></h5>
+            <div class="pcard"><b>Paul Rivera</b><span>Called · left voicemail</span><br><span class="chip warn">Retry tomorrow</span></div>
+            <div class="pcard"><b>Grace Lim</b><span>Emailed info pack</span></div>
+          </div>
+          <div class="pcol"><h5>Call booked <span>2</span></h5>
+            <div class="pcard"><b>Ben Ortiz</b><span>Thu 10:00 AM</span><br><span class="chip info">Booked</span></div>
+            <div class="pcard"><b>Ivy Santos</b><span>Fri 2:30 PM</span></div>
+          </div>
+          <div class="pcol"><h5>Signed <span>1</span></h5>
+            <div class="pcard"><b>Leo Cruz</b><span>Onboarding docs sent</span><br><span class="chip ok">Won</span></div>
+          </div>
+        </div>
+        <div class="pipe-foot"><span>8 active leads</span><span>Avg. first reply: same day</span></div>
+      </div>
+    </div>
+
+    <!-- Client summary -->
+    <div class="sp" role="tabpanel" id="p-brief" aria-labelledby="t-brief" tabindex="0" hidden>
+      <div class="why">
+        <h3>Every new lead, summed up in seconds</h3>
+        <p>Before anyone picks up the phone, your team knows the issue, the deadline and the next step.</p>
+        <ul><li>Key facts on one screen</li><li>Deadlines flagged</li><li>Clear next step</li></ul>
+        <span class="disclaimer">Sample · client made up</span>
+      </div>
+      <div class="doc brief"><div class="doc-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-family:var(--head);font-size:19px">New client summary</b><span class="chip info">New lead</span></div>
+        <dl>
+          <dt>Caller</dt><dd>Maria S., homeowner</dd>
+          <dt>Issue</dt><dd>Neighbor's fence may cross her property line</dd>
+          <dt>Deadline</dt><dd class="urg">Reply to letter due in 14 days</dd>
+          <dt>On file</dt><dd>Deed and letter; survey requested</dd>
+          <dt>Next step</dt><dd>Conflict check, then consultation</dd>
+        </dl>
+      </div></div>
+    </div>
+
+    <!-- Website -->
+    <div class="sp" role="tabpanel" id="p-web" aria-labelledby="t-web" tabindex="0" hidden>
+      <div class="why">
+        <h3>You're looking at it</h3>
+        <p>I designed and built this website myself. I can make a clean site or landing page for your business too.</p>
+        <ul><li>Works on phones and computers</li><li>Connected to your booking calendar</li><li>Forms that collect leads and requests</li></ul>
+        <a class="btn btn-primary" href="contact.html">Ask about a website</a>
+      </div>
+      <div class="doc site-mock">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>hargiejalea23-ship-it.github.io/HargieMaestro-VirtualProfessional</span></div>
+          <div class="scr">
+            <div><b>Sales instinct.<br><span class="g">AI speed.</span><br>Results that close.</b><div class="mini"></div></div>
+            <img src="cutout.png" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="feat-list">
+          <div>✓ Home page with a cutout photo</div>
+          <div>✓ Book a call button</div>
+          <div>✓ Resume request form</div>
+          <div>✓ Smooth pages and animations</div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band panel rv">
+      <div><h3>Like what you see?</h3><p>Book a call and tell me what you need help with.</p></div>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" href="resume.html">Get my resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hargiemaestro · Hargie Villanueva</span>
+    <span><a href="index.html">Home</a> · <a href="profile.html">Profile</a> · <a href="resume.html">Resume</a> · <a href="contact.html">Contact</a></span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick actions">
+  <a class="btn btn-primary" href="https://calendar.app.google/SZD2Dk2pazA3wje66" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn btn-ghost" href="mailto:Hargiejalea23@gmail.com">Email</a>
+  <a class="btn btn-ghost" href="resume.html">Resume</a>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(t, focus) {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+    const bar = document.querySelector('#' + t.getAttribute('aria-controls') + ' .progress i');
+    if (bar) { bar.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = bar.dataset.w + '%')); }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (e.key in map) { e.preventDefault(); selectTab(tabs[(map[e.key] + tabs.length) % tabs.length], true); }
+    });
+  });
+</script>
+</body>
+</html>
